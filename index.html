@@ -70,6 +70,7 @@ li{list-style:none}
 ::selection{background:rgba(226,96,58,.35);color:#fff}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ember);color:#fff;padding:12px 18px;z-index:200}
 .skip:focus{left:12px;top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
 .wrap{width:min(var(--wrap),calc(100% - 44px));margin-inline:auto}
 @media (max-width:600px){.wrap{width:calc(100% - 32px)}}
@@ -83,15 +84,8 @@ li{list-style:none}
   border-bottom:1px solid var(--line-soft);
 }
 .site-head .wrap{display:flex;align-items:center;gap:22px;min-height:72px}
-.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
-.brand-mark{
-  width:34px;height:34px;border-radius:9px;flex:0 0 auto;
-  background:radial-gradient(circle at 50% 78%,var(--ember) 0 26%,#7d2a13 27% 100%);
-  box-shadow:0 0 0 1px rgba(247,242,232,.14) inset;
-}
-.brand-txt{display:flex;flex-direction:column;line-height:1.15}
-.brand-name{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.01em}
-.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+.brand{display:flex;align-items:center;flex:0 0 auto}
+.brand-logo{height:46px;width:auto;display:block}
 .nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:14.5px;color:var(--cream-dim)}
 .nav a{padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
 .nav a:hover{color:var(--cream);border-color:var(--ember)}
@@ -102,8 +96,15 @@ li{list-style:none}
 }
 .head-call svg{width:18px;height:18px;flex:0 0 auto}
 .head-call:hover{background:rgba(247,242,232,.06);border-color:rgba(247,242,232,.3)}
+@media (max-width:1120px){
+  .brand-logo{height:40px}
+  .nav{gap:18px}
+}
+@media (max-width:980px){
+  .brand-logo{height:36px}
+}
 @media (max-width:440px){
-  .brand-name{font-size:17px}
+  .brand-logo{height:32px}
   .head-call{padding:8px 12px;font-size:13px;gap:6px}
 }
 @media (max-width:980px){
@@ -136,6 +137,10 @@ li{list-style:none}
   font-size:clamp(38px,7.4vw,76px);
   letter-spacing:-.035em;line-height:1.1;
   text-shadow:0 2px 30px rgba(0,0,0,.5);
+}
+.hero-logo{
+  width:min(560px,84%);height:auto;display:block;
+  filter:drop-shadow(0 10px 34px rgba(0,0,0,.55));
 }
 .hero h1 .sub{display:block;font-size:clamp(15px,2.2vw,22px);font-family:var(--sans);font-weight:600;
   letter-spacing:.02em;color:var(--cream-dim);margin-top:16px;text-shadow:none}
@@ -389,7 +394,7 @@ li{list-style:none}
 /* ── 푸터 ──────────────────────────────────── */
 .site-foot{border-top:1px solid var(--line);background:#0c0a08;padding:clamp(40px,6vw,64px) 0 32px;font-size:14px;color:var(--muted)}
 .foot-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-.foot-brand{font-family:var(--serif);font-size:21px;color:var(--cream);margin-bottom:10px}
+.foot-logo{width:min(300px,80%);height:auto;display:block;margin-bottom:16px}
 .site-foot h4{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .site-foot ul{display:grid;gap:7px;font-size:14px}
 .site-foot a:hover{color:var(--cream)}
@@ -425,7 +430,7 @@ li{list-style:none}
     "https://s01062608553.github.io/images/table-setting.jpg",
     "https://s01062608553.github.io/images/charcoal.jpg"
   ],
-  "logo": "https://s01062608553.github.io/images/og-cover.jpg",
+  "logo": "https://s01062608553.github.io/images/logo.jpg",
   "telephone": "+82-31-662-8553",
   "priceRange": "1인분 14,000원~ (₩₩)",
   "servesCuisine": ["숯불닭갈비", "닭갈비", "닭요리", "한식", "숯불구이"],
@@ -588,12 +593,9 @@ li{list-style:none}
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="청춘숯불닭갈비 평택송탄본점 홈">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-txt">
-        <span class="brand-name">청춘숯불닭갈비</span>
-        <span class="brand-sub">Pyeongtaek · Songtan</span>
-      </span>
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="images/logo.png" width="1200" height="234"
+           alt="청춘숯불닭갈비 평택송탄본점 홈으로" decoding="async">
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">가게 이야기</a>
@@ -620,7 +622,10 @@ li{list-style:none}
   </div>
   <div class="wrap hero-inner">
     <p class="eyebrow">평택 송탄 · 참숯 숯불닭갈비</p>
-    <h1>청춘숯불닭갈비
+    <h1>
+      <span class="sr-only">청춘숯불닭갈비 평택송탄본점</span>
+      <img class="hero-logo" src="images/logo.png" width="1200" height="234"
+           fetchpriority="high" decoding="async" alt="">
       <span class="sub">평택송탄본점 · 송탄시장 골목의 참숯 화로</span>
     </h1>
     <p class="lead">
@@ -1183,7 +1188,10 @@ li{list-style:none}
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <p class="foot-brand">청춘숯불닭갈비 평택송탄본점</p>
+        <a href="#top" aria-label="맨 위로">
+          <img class="foot-logo" src="images/logo.png" width="1200" height="234"
+               loading="lazy" decoding="async" alt="청춘숯불닭갈비 평택송탄본점">
+        </a>
         <p class="foot-info">
           경기도 평택시 탄현로336번길 6 1층 (지산동 754-5)<br>
           전화 <a href="tel:0316628553">031-662-8553</a><br>
