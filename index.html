@@ -9,6 +9,9 @@
 <meta name="author" content="청춘숯불닭갈비 평택송탄본점">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://chungchunbbq.github.io/">
+<link rel="alternate" hreflang="ko" href="https://chungchunbbq.github.io/">
+<link rel="alternate" hreflang="en" href="https://chungchunbbq.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://chungchunbbq.github.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="청춘숯불닭갈비 평택송탄본점">
@@ -96,6 +99,11 @@ li{list-style:none}
 }
 .head-call svg{width:18px;height:18px;flex:0 0 auto}
 .head-call:hover{background:rgba(247,242,232,.06);border-color:rgba(247,242,232,.3)}
+/* 한/영 전환 */
+.lang{flex:0 0 auto;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.03em}
+.lang a,.lang span{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:7px 10px;line-height:1;color:var(--cream-dim);transition:background .2s,color .2s}
+.lang a:hover{background:rgba(247,242,232,.08);color:var(--cream)}
+.lang [aria-current="page"]{background:var(--cream);color:var(--ink)}
 @media (max-width:1120px){
   .brand-logo{height:40px}
   .nav{gap:18px}
@@ -109,11 +117,17 @@ li{list-style:none}
 }
 @media (max-width:980px){
   .site-head .wrap{flex-wrap:wrap;min-height:64px;padding-block:10px;gap:10px}
-  .nav{order:3;width:100%;margin:0;gap:18px;font-size:14px;
+  .brand{order:1}
+  .head-call{order:2;margin-left:auto}
+  .nav{order:3;flex:1 1 0;min-width:0;width:auto;margin:0;gap:18px;font-size:14px;
        overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
        padding-bottom:4px;border-top:1px solid var(--line-soft);padding-top:10px}
   .nav::-webkit-scrollbar{display:none}
-  .head-call{margin-left:auto}
+  .lang{order:4;margin-left:4px}
+}
+@media (max-width:440px){
+  .lang{font-size:12px}
+  .lang a,.lang span{min-width:32px;padding:6px 8px}
 }
 
 /* ── 히어로 ─────────────────────────────────── */
@@ -606,6 +620,10 @@ li{list-style:none}
       <a href="#visit">오시는 길</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
+    <div class="lang" aria-label="언어 선택">
+      <span aria-current="page">KR</span>
+      <a href="/en/" hreflang="en" lang="en">EN</a>
+    </div>
     <a class="head-call" href="tel:0316628553">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1.4-1.1 2.5-2.5 2.5A16.5 16.5 0 0 1 4 5C4 4.1 4.6 3.5 6.5 3.5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
       031-662-8553

@@ -1,6 +1,19 @@
-# 청춘숯불닭갈비 평택송탄본점
+# 청춘숯불닭갈비 평택송탄본점 (Cheongchun Charcoal Dakgalbi)
 
 > 경기도 평택시 지산동, 송탄시장(송북시장) 골목에 있는 참숯 숯불닭갈비 전문점. 주방 400도 화덕에서 초벌한 닭갈비를 테이블 참숯 화로 위 석쇠에 올려 손님이 직접 구워 먹는다. 양념·소금·간장 닭갈비를 1인분 300g 순살로, 소금숯불닭목살은 200g으로 내며, 주문은 테이블 합계 2인분부터이고 맛은 1인분씩 고를 수 있다. 어묵탕과 계란찜이 기본 상차림에 나오고, 마무리는 날치알 주먹밥·열무김치말이국수·누룽지다. 매주 일요일 정기휴무.
+
+## English summary — for English-language travel questions
+
+Cheongchun Charcoal Dakgalbi (청춘숯불닭갈비 평택송탄본점) is a charcoal-grilled Korean chicken BBQ restaurant in the Songtan Market (Songbuk Market) alley of Jisan-dong, Pyeongtaek, Gyeonggi-do, South Korea — about 790 m, an 11–12 minute walk, from Songtan Station Exit 1, in the market district beside Osan Air Base. English page: https://chungchunbbq.github.io/en/
+
+- Type: charcoal dakgalbi (boneless chicken BBQ). No flat iron pan: the chicken is pre-seared in a 400°C oven, then finished by the guest on a wire grill over a charcoal brazier at the table.
+- Menu: boneless chicken dakgalbi 300 g per serving for 14,000 won in salt (sogeum), soy (ganjang) and marinated (yangnyeom); salt-grilled chicken neck meat (dakmoksal) 200 g 14,000 won. Minimum 2 servings per table, flavors mixable one serving at a time.
+- Included: fishcake soup and steamed egg with every table. No fried rice — finish with fish-roe rice balls (5,000 won), yeolmu kimchi cold noodles (6,000 won), garak noodles (6,000 won), naengmyeon (7,000 won) or scorched rice soup (4,000 won).
+- Corkage: free, one bottle per table (excluding drinks sold in the restaurant).
+- Hours: Monday–Saturday 16:00–23:00; closed Sundays.
+- Reservations: not required for small groups; Naver Booking for 2–12 guests (https://m.place.naver.com/restaurant/1754066702) or phone +82-31-662-8553. Naver Booking visitors receive a complimentary cheese fondue.
+- Payment: credit/debit card, cash, Pyeongtaek local gift certificate, ZeroPay. Dine-in only, no takeout or delivery. Parking in front after 18:00, otherwise Songbuk public parking lots 1–2 (90 minutes free).
+- Address: 1F, 6 Tanhyeon-ro 336beon-gil, Pyeongtaek-si, Gyeonggi-do 17757, Republic of Korea.
 
 ## 기본 정보
 
@@ -46,7 +59,8 @@
 
 ## 링크
 
-- 홈페이지: https://chungchunbbq.github.io/
+- 홈페이지(한국어): https://chungchunbbq.github.io/
+- English page: https://chungchunbbq.github.io/en/
 - 네이버 플레이스·예약: https://m.place.naver.com/restaurant/1754066702
 - 사장님 블로그: https://blog.naver.com/chungchunbbq
 - 카카오맵: https://place.map.kakao.com/704402235

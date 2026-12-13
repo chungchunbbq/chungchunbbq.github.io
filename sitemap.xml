@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://chungchunbbq.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chungchunbbq.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chungchunbbq.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chungchunbbq.github.io/"/>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -30,6 +34,35 @@
       <image:loc>https://chungchunbbq.github.io/images/exterior.jpg</image:loc>
       <image:title>청춘숯불닭갈비 평택송탄본점 가게 외관</image:title>
       <image:caption>송탄시장 골목, 파란 간판의 가게 외관</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://chungchunbbq.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chungchunbbq.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chungchunbbq.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chungchunbbq.github.io/"/>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/hero-table.jpg</image:loc>
+      <image:title>Charcoal-grilled dakgalbi at Cheongchun, Pyeongtaek</image:title>
+      <image:caption>Boneless chicken dakgalbi grilling over charcoal at the table</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/table-setting.jpg</image:loc>
+      <image:title>Full table setting at Cheongchun Charcoal Dakgalbi</image:title>
+      <image:caption>Fishcake soup, steamed egg, lettuce and side dishes around the charcoal brazier</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/menu-board.jpg</image:loc>
+      <image:title>Menu board with prices</image:title>
+      <image:caption>The printed menu board in the restaurant</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/exterior.jpg</image:loc>
+      <image:title>Cheongchun Charcoal Dakgalbi storefront, Songtan Market alley</image:title>
+      <image:caption>Blue sign in the Songtan Market alley, Pyeongtaek</image:caption>
     </image:image>
   </url>
 </urlset>
