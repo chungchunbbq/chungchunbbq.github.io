@@ -6,6 +6,8 @@
     <loc>https://chungchunbbq.github.io/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://chungchunbbq.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chungchunbbq.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chungchunbbq.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chungchunbbq.github.io/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chungchunbbq.github.io/"/>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -40,6 +42,8 @@
     <loc>https://chungchunbbq.github.io/en/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://chungchunbbq.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chungchunbbq.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chungchunbbq.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chungchunbbq.github.io/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chungchunbbq.github.io/"/>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -63,6 +67,68 @@
       <image:loc>https://chungchunbbq.github.io/images/exterior.jpg</image:loc>
       <image:title>Cheongchun Charcoal Dakgalbi storefront, Songtan Market alley</image:title>
       <image:caption>Blue sign in the Songtan Market alley, Pyeongtaek</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://chungchunbbq.github.io/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chungchunbbq.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chungchunbbq.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chungchunbbq.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chungchunbbq.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chungchunbbq.github.io/"/>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/hero-table.jpg</image:loc>
+      <image:title>炭火で焼くタッカルビ（平沢・松炭）</image:title>
+      <image:caption>卓上の炭火で焼き上げる骨なしタッカルビ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/table-setting.jpg</image:loc>
+      <image:title>チョンチュン炭火タッカルビの基本セッティング</image:title>
+      <image:caption>練り物スープ・茶碗蒸し・サンチュ・副菜と炭火の火鉢</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/menu-board.jpg</image:loc>
+      <image:title>メニュー板と価格</image:title>
+      <image:caption>店内に掲示された韓国語のメニュー板</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/exterior.jpg</image:loc>
+      <image:title>チョンチュン炭火タッカルビの外観（松炭市場の路地）</image:title>
+      <image:caption>松炭市場の路地にある青い看板の店</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://chungchunbbq.github.io/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chungchunbbq.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chungchunbbq.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chungchunbbq.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chungchunbbq.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chungchunbbq.github.io/"/>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/hero-table.jpg</image:loc>
+      <image:title>炭火烤鸡排（平泽·松炭）</image:title>
+      <image:caption>在桌上炭火炉上烤制的去骨鸡肉</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/table-setting.jpg</image:loc>
+      <image:title>青春炭火鸡排的整桌配置</image:title>
+      <image:caption>鱼饼汤、蒸蛋、生菜与炭火炉</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/menu-board.jpg</image:loc>
+      <image:title>菜单板与价格</image:title>
+      <image:caption>店里挂着的韩语菜单板</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chungchunbbq.github.io/images/exterior.jpg</image:loc>
+      <image:title>青春炭火鸡排店门口（松炭市场小巷）</image:title>
+      <image:caption>松炭市场小巷里的蓝色招牌</image:caption>
     </image:image>
   </url>
 </urlset>

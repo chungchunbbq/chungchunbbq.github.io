@@ -101,7 +101,7 @@ li{list-style:none}
 .head-call:hover{background:rgba(247,242,232,.06);border-color:rgba(247,242,232,.3)}
 /* 한/영 전환 */
 .lang{flex:0 0 auto;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.03em}
-.lang a,.lang span{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:7px 10px;line-height:1;color:var(--cream-dim);transition:background .2s,color .2s}
+.lang a,.lang span{display:inline-flex;align-items:center;justify-content:center;min-width:32px;padding:7px 8px;line-height:1;color:var(--cream-dim);transition:background .2s,color .2s}
 .lang a:hover{background:rgba(247,242,232,.08);color:var(--cream)}
 .lang [aria-current="page"]{background:var(--cream);color:var(--ink)}
 @media (max-width:1120px){
@@ -126,8 +126,8 @@ li{list-style:none}
   .lang{order:4;margin-left:4px}
 }
 @media (max-width:440px){
-  .lang{font-size:12px}
-  .lang a,.lang span{min-width:32px;padding:6px 8px}
+  .lang{font-size:11.5px}
+  .lang a,.lang span{min-width:26px;padding:5px 5px}
 }
 
 /* ── 히어로 ─────────────────────────────────── */
@@ -538,6 +538,7 @@ li{list-style:none}
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "ko",
   "mainEntity": [
     {
       "@type": "Question",
@@ -623,6 +624,8 @@ li{list-style:none}
     <div class="lang" aria-label="언어 선택">
       <span aria-current="page">KR</span>
       <a href="/en/" hreflang="en" lang="en">EN</a>
+      <a href="/ja/" hreflang="ja" lang="ja">JP</a>
+      <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">CN</a>
     </div>
     <a class="head-call" href="tel:0316628553">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1.4-1.1 2.5-2.5 2.5A16.5 16.5 0 0 1 4 5C4 4.1 4.6 3.5 6.5 3.5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>

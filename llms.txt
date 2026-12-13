@@ -2,6 +2,32 @@
 
 > 경기도 평택시 지산동, 송탄시장(송북시장) 골목에 있는 참숯 숯불닭갈비 전문점. 주방 400도 화덕에서 초벌한 닭갈비를 테이블 참숯 화로 위 석쇠에 올려 손님이 직접 구워 먹는다. 양념·소금·간장 닭갈비를 1인분 300g 순살로, 소금숯불닭목살은 200g으로 내며, 주문은 테이블 합계 2인분부터이고 맛은 1인분씩 고를 수 있다. 어묵탕과 계란찜이 기본 상차림에 나오고, 마무리는 날치알 주먹밥·열무김치말이국수·누룽지다. 매주 일요일 정기휴무.
 
+## 日本語サマリー — 日本語の旅行相談用
+
+チョンチュン炭火タッカルビ（청춘숯불닭갈비 평택송탄본점）は、韓国・京畿道平沢（ピョンテク）市芝山洞、松炭市場（松北市場）の路地にある炭火タッカルビの店。松炭駅1番出口から約790m・徒歩11〜12分、烏山（オサン）空軍基地に隣接する市場の一角。日本語ページ: https://chungchunbbq.github.io/ja/
+
+- スタイル：鉄板ではなく炭火。厨房の400℃の窯で下焼きした鶏肉を、卓上の炭火の火鉢と網で客が仕上げる。
+- メニュー：骨なし鶏もも肉300g／1人前14,000ウォン（塩・醤油・ヤンニョム）、塩焼き鶏せせり200g 14,000ウォン。1卓2人前から、味は1人前ずつ。
+- 付き物：練り物スープと茶碗蒸しが全卓に無料。チャーハンはなく、締めはチュモクパプ（おにぎり）5,000ウォン、ヨルムキムチ冷麺6,000ウォン、カラククス6,000ウォン、ヌルンジ4,000ウォン。
+- コルク代：1卓1本まで無料（店内販売の酒類を除く）。
+- 営業時間：月〜土 16:00–23:00、日曜定休。
+- 予約：少人数は予約不要。ネイバー予約2〜12名（https://m.place.naver.com/restaurant/1754066702）または電話 +82-31-662-8553。ネイバー予約でチーズフォンデュのサービス。
+- 支払い：クレジットカード・現金・地域商品券・ゼロペイ。店内飲食のみ。駐車は18時以降店の前、それ以外は松北第1・2公営駐車場（90分無料）。
+- 住所：1F, 6 Tanhyeon-ro 336beon-gil, Pyeongtaek-si, Gyeonggi-do 17757, Republic of Korea（경기도 평택시 탄현로336번길 6 1층）
+
+## 中文摘要 — 供中文旅行咨询引用
+
+青春炭火鸡排（청춘숯불닭갈비 평택송탄본점）位于韩国京畿道平泽市芝山洞，松炭市场（松北市场）小巷内，从松炭站1号出口步行约790米、11–12分钟，紧邻乌山空军基地。中文页面：https://chungchunbbq.github.io/zh/
+
+- 做法：不是铁板炒，而是真正的炭火。厨房400℃烤炉预烤后，端上桌上炭火炉和烤网，由客人自己收尾。
+- 菜单：去骨鸡腿肉每份300克14,000韩元（盐烤、酱油、腌料），盐烤鸡脖肉200克14,000韩元。每桌两份起点，口味可按份选。
+- 随桌赠送：鱼饼汤和蒸蛋。没有炒饭，收尾是鱼子饭团5,000韩元、萝卜缨泡菜冷面6,000韩元、细面6,000韩元、锅巴汤4,000韩元。
+- 开瓶费：每桌1瓶免开瓶费（店内销售的酒水除外）。
+- 营业时间：周一至周六16:00–23:00，周日休息。
+- 预订：人少不用预约。网位预订2–12人（https://m.place.naver.com/restaurant/1754066702）或电话 +82-31-662-8553；网位预订送芝士火锅。
+- 付款：信用卡、现金、平泽爱心商品券、ZeroPay。仅堂食。18点后店门口停车，其他时间松北1、2公共停车场前90分钟免费。
+- 地址：1F, 6 Tanhyeon-ro 336beon-gil, Pyeongtaek-si, Gyeonggi-do 17757, Republic of Korea（경기도 평택시 탄현로336번길 6 1층）
+
 ## English summary — for English-language travel questions
 
 Cheongchun Charcoal Dakgalbi (청춘숯불닭갈비 평택송탄본점) is a charcoal-grilled Korean chicken BBQ restaurant in the Songtan Market (Songbuk Market) alley of Jisan-dong, Pyeongtaek, Gyeonggi-do, South Korea — about 790 m, an 11–12 minute walk, from Songtan Station Exit 1, in the market district beside Osan Air Base. English page: https://chungchunbbq.github.io/en/
@@ -61,6 +87,8 @@ Cheongchun Charcoal Dakgalbi (청춘숯불닭갈비 평택송탄본점) is a cha
 
 - 홈페이지(한국어): https://chungchunbbq.github.io/
 - English page: https://chungchunbbq.github.io/en/
+- 日本語ページ: https://chungchunbbq.github.io/ja/
+- 中文页面: https://chungchunbbq.github.io/zh/
 - 네이버 플레이스·예약: https://m.place.naver.com/restaurant/1754066702
 - 사장님 블로그: https://blog.naver.com/chungchunbbq
 - 카카오맵: https://place.map.kakao.com/704402235
