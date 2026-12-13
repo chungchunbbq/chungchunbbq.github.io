@@ -124,15 +124,19 @@ li{list-style:none}
   .site-head .wrap{flex-wrap:wrap;min-height:64px;padding-block:10px;gap:10px}
   .brand{order:1}
   .head-call{order:2;margin-left:auto}
-  .nav{order:3;flex:1 1 0;min-width:0;width:auto;margin:0;gap:18px;font-size:14px;
+  .nav{order:3;flex:1 1 140px;min-width:0;width:auto;margin:0;gap:18px;font-size:14px;
        overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
        padding-bottom:4px;border-top:1px solid var(--line-soft);padding-top:10px}
   .nav::-webkit-scrollbar{display:none}
   .lang{order:4;margin-left:4px}
 }
-@media (max-width:440px){
+/* 좁은 화면: 로고·전화 알약·언어 버튼이 한 줄에 들어가도록 압축 */
+@media (max-width:520px){
+  .brand-logo{height:30px}
+  .head-call{padding:7px 9px;font-size:12px;gap:4px}
+  .head-call svg{width:15px;height:15px}
   .lang{font-size:11.5px}
-  .lang a,.lang span{min-width:26px;padding:5px 5px}
+  .lang a,.lang span{min-width:25px;padding:5px 4px}
 }
 
 /* ── 히어로 ─────────────────────────────────── */
@@ -440,9 +444,10 @@ li{list-style:none}
   --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun","Nanum Myeongjo",Georgia,serif;
   --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
-body{letter-spacing:0}
-.menu-col tbody td.w{width:112px;font-size:12px}
+body{letter-spacing:0;word-break:normal;overflow-wrap:break-word}
+.menu-col tbody td.w{width:96px;font-size:12px}
 .menu-col tbody th{font-size:16px}
+@media (max-width:520px){.menu-col tbody td.w{width:74px;font-size:11.5px}}
 </style>
 
 <!-- 结构化数据：餐厅（简体中文） -->
