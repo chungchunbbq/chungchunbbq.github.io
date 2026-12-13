@@ -27,4 +27,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://s01062608553.github.io/sitemap.xml
+Sitemap: https://chungchunbbq.github.io/sitemap.xml
