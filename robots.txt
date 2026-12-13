@@ -1,0 +1,30 @@
+# 청춘숯불닭갈비 평택송탄본점 — robots.txt
+# AI 검색봇(OAI-SearchBot·GPTBot)과 일반 검색봇 모두에게 전체 페이지 공개를 허용합니다.
+
+User-agent: *
+Allow: /
+
+# ChatGPT 검색 인덱스 (SearchGPT)
+User-agent: OAI-SearchBot
+Allow: /
+
+# OpenAI 학습·수집 크롤러
+User-agent: GPTBot
+Allow: /
+
+# ChatGPT가 대화 중 페이지를 직접 불러올 때
+User-agent: ChatGPT-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Google / Naver
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://s01062608553.github.io/sitemap.xml
