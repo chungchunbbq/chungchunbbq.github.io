@@ -297,7 +297,7 @@ main{counter-reset:sec}
 .section--paper .hours th,.section--paper .hours td{border-bottom-color:var(--line-soft)}
 .section--paper .hours .closed{color:#c2431c}
 .section--paper .visit-note{color:var(--muted)}
-.section--paper .visit-info p{color:var(--cream-dim)}
+.section--paper .visit-info>p{color:var(--cream-dim)}
 .section--paper .visit-info strong{color:var(--cream)}
 
 /* ── 한눈에 보기 ────────────────────────────── */
@@ -513,8 +513,8 @@ main{counter-reset:sec}
 .visit{display:grid;grid-template-columns:1fr 420px;gap:clamp(30px,5vw,60px);align-items:start}
 .visit-info h3{font-size:clamp(20px,2.6vw,26px);margin-top:34px}
 .visit-info h3:first-child{margin-top:0}
-.visit-info p{color:var(--cream-dim);margin-top:12px;font-size:15.5px;line-height:1.9}
-.visit-info p.small{font-size:14px;color:var(--muted)}
+.visit-info>p{color:var(--cream-dim);margin-top:12px;font-size:15.5px;line-height:1.9}
+.visit-info>p.small{font-size:14px;color:var(--muted)}
 .addr{
   margin-top:14px;padding:18px 20px;border-radius:var(--radius);
   border:1px solid var(--line);background:rgba(246,236,219,.04);font-size:16px;line-height:1.7;
@@ -564,12 +564,12 @@ main{counter-reset:sec}
   content:"";position:absolute;left:0;top:0;bottom:0;width:10px;
   background:repeating-linear-gradient(45deg,#d9a94f 0 8px,#15100c 8px 16px);
 }
-.taxi-kicker{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--gold)}
-.taxi-kr{margin-top:10px;font-family:var(--serif);font-weight:700;font-size:clamp(22px,3.2vw,30px);line-height:1.36;color:#fff;letter-spacing:-.01em}
-.taxi-addr{margin-top:8px;font-size:clamp(15.5px,2.1vw,19px);font-weight:700;color:#f6eedf;line-height:1.55;word-break:keep-all}
-.taxi-phone{margin-top:4px;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.02em}
-.taxi-phone a{border-bottom:1px dotted rgba(217,169,79,.6)}
-.taxi-hint{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(246,236,219,.2);font-size:13px;color:#c9bca6;line-height:1.65}
+.taxi .taxi-kicker{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.taxi .taxi-kr{margin-top:10px;font-family:var(--serif);font-weight:700;font-size:clamp(22px,3.2vw,30px);line-height:1.36;color:#fff;letter-spacing:-.01em}
+.taxi .taxi-addr{margin-top:8px;font-size:clamp(15.5px,2.1vw,19px);font-weight:700;color:#f6eedf;line-height:1.55;word-break:keep-all}
+.taxi .taxi-phone{margin-top:4px;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.taxi .taxi-phone a{border-bottom:1px dotted rgba(217,169,79,.6)}
+.taxi .taxi-hint{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(246,236,219,.2);font-size:13px;color:#c9bca6;line-height:1.65}
 @media (max-width:900px){.visit{grid-template-columns:1fr}}
 
 /* ── 예약 밴드 ──────────────────────────────── */
