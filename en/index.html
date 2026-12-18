@@ -51,9 +51,9 @@ document.addEventListener('click',function(e){
 });
 </script>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0a08'/%3E%3Cpath d='M32 12c6 7 2 12 0 16-3-4-7-9 0-16z' fill='%23e4572e'/%3E%3Cpath d='M20 30h24l-4 22H24z' fill='%23f6eedf'/%3E%3C/svg%3E" rel="icon"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+KR:wght@300;400;500&amp;display=swap">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+KR:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
 <style>/* ────────────────────────────────────────────────
    청춘숯불닭갈비 평택송탄본점 — 공식 홈페이지
    2026-12-18 리디자인 · Doma Hongdae editorial style
@@ -288,38 +288,62 @@ main{display:block}
 .process p{margin-top:8px;font-size:13.5px;line-height:1.75;color:var(--mut)}
 
 /* ── 메뉴 ──────────────────────────────────── */
-.menu-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(40px,5vw,64px)}
-.menu-col{min-width:0}
-.menu-col table{width:100%;border-collapse:collapse}
-.menu-group+.menu-group{margin-top:clamp(34px,4vw,52px)}
-.menu-col caption{caption-side:top;text-align:left;font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);font-weight:400;color:var(--fg);letter-spacing:-.01em;padding:0 0 12px;border-bottom:1px solid var(--fg)}
-.menu-col caption::after{content:attr(data-sub);float:right;padding-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:400;line-height:1.3}
-.menu-col thead th{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:left;padding:12px 0 8px;border-bottom:1px solid var(--rule-soft)}
-.menu-col thead th:nth-child(2){text-align:center}
-.menu-col thead th:last-child{text-align:right}
-.menu-col tbody th{text-align:left;font-family:var(--serif);font-weight:500;font-size:clamp(18px,1.7vw,22px);line-height:1.3;color:var(--fg);letter-spacing:0;padding:14px 0;border-bottom:1px dotted var(--rule);vertical-align:baseline}
-.menu-col tbody td{padding:14px 0;border-bottom:1px dotted var(--rule);font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);color:var(--fg);text-align:right;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;vertical-align:baseline}
-.menu-col tbody td.w{text-align:center;font-family:var(--mono);font-size:11px;color:var(--mut);width:92px;letter-spacing:.02em;white-space:normal}
-.menu-col tbody td em{font-style:normal;font-family:var(--sans);font-size:11.5px;color:var(--mut);margin-left:2px}
-.menu-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.08em;color:#fff;background:var(--acc);padding:3px 7px;margin-left:8px;vertical-align:3px;line-height:1.1}
+.menu-board{display:grid;gap:clamp(50px,6.5vw,88px);margin-top:clamp(40px,5vw,64px)}
+.menu-chapter{min-width:0}
+.menu-chapter-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:12px;border-bottom:1px solid var(--fg)}
+.menu-chapter-head .no{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--acc)}
+.menu-chapter-head h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:400;line-height:1.15;letter-spacing:-.01em;color:var(--fg)}
+.menu-chapter-head .sub{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);line-height:1.4}
+.menu-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.4vw,48px);margin-top:clamp(24px,3vw,38px)}
+.menu-card{display:flex;flex-direction:column;min-width:0}
+.menu-card-fig{margin:0;min-width:0}
+.menu-card-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--card-2)}
+.menu-card-fig figcaption{display:flex;justify-content:space-between;gap:14px;padding-top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);line-height:1.4}
+.menu-card-fig figcaption span:last-child{text-transform:none;letter-spacing:.08em;white-space:nowrap}
+.menu-card-body{display:flex;flex-direction:column;flex:1 1 auto;margin-top:14px;padding-top:15px;border-top:1px solid var(--fg)}
+.menu-card-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.menu-card-name h4{font-family:var(--serif);font-size:clamp(21px,2vw,27px);font-weight:400;line-height:1.2;color:var(--fg);letter-spacing:-.005em}
+.menu-card-name .kana{font-family:var(--sans);font-size:11.5px;letter-spacing:.01em;color:var(--mut)}
+.menu-card-desc{margin-top:10px;font-size:14px;line-height:1.8;color:var(--mut)}
+.menu-card-price{margin-top:auto;padding-top:16px;font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);color:var(--fg);font-variant-numeric:lining-nums tabular-nums}
+.menu-card-price span{margin-left:3px;font-family:var(--sans);font-size:11.5px;color:var(--mut)}
+.menu-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.08em;color:#fff;background:var(--acc);padding:3px 7px;line-height:1.1}
+.menu-plate{display:flex;flex-direction:column;justify-content:space-between;gap:18px;aspect-ratio:4/3;padding:clamp(20px,2.4vw,32px);background-color:var(--coal);background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.055) 0 1px,rgba(255,255,255,0) 1px 13px);color:#fff}
+.menu-plate .mono{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a8a29a}
+.menu-plate .mono::before{content:"";display:inline-block;width:18px;height:1px;background:#c5323d;vertical-align:middle;margin-right:9px}
+.menu-plate .plate-name{font-family:var(--serif);font-size:clamp(26px,2.9vw,40px);line-height:1.16;letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.menu-plate .note{font-size:12.5px;line-height:1.7;color:#c9c5bf}
+.menu-list{margin-top:clamp(24px,3vw,38px);border-top:1px solid var(--fg)}
+.menu-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 20px;align-items:start;padding:17px 0;border-bottom:1px dotted var(--rule)}
+.menu-row .no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--acc);padding-top:6px}
+.menu-row h4{font-family:var(--serif);font-size:clamp(18px,1.7vw,22px);font-weight:400;line-height:1.3;color:var(--fg)}
+.menu-row h4 .kana{margin-left:8px;font-family:var(--sans);font-size:11.5px;color:var(--mut)}
+.menu-row h4 .w{margin-left:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);vertical-align:2px}
+.menu-row .desc{margin-top:6px;font-size:13.5px;line-height:1.75;color:var(--mut);max-width:62ch}
+.menu-row .price{font-family:var(--serif);font-size:clamp(17px,1.6vw,20px);white-space:nowrap;color:var(--fg);font-variant-numeric:lining-nums tabular-nums;padding-top:1px}
+.menu-row .price span{margin-left:2px;font-family:var(--sans);font-size:11px;color:var(--mut)}
 .menu-note{margin-top:28px;padding:20px 0 0;border:0;border-top:1px solid var(--fg);background:none;font-size:13.5px;line-height:1.8;color:var(--fg-2)}
 .menu-note>b{display:block;font-family:var(--serif);font-size:19px;font-weight:500;color:var(--fg);margin-bottom:8px}
 .menu-note ul{display:grid;gap:5px}
 .menu-note li{padding-left:14px;position:relative}
 .menu-note li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:1px;background:var(--acc)}
 .menu-note li b{display:inline;font-family:var(--sans);font-size:inherit;font-weight:600;color:var(--fg)}
-.menu-side{position:sticky;top:104px;display:grid;gap:22px}
-.menu-side figure{margin:0;background:none}
-.menu-side figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.menu-side figcaption{padding:10px 0 0;font-size:11px;color:var(--mut);line-height:1.5;font-family:var(--mono);letter-spacing:.02em}
-.pick{padding:22px;background:var(--card-2)}
-.pick h4{font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
-.pick p{margin-top:10px;font-size:13.5px;line-height:1.8;color:var(--fg-2)}
-.pick strong{color:var(--fg);font-weight:600}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.pair figure{margin:0;background:none}
-.pair img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.pair figcaption{padding:8px 0 0;font-size:11px;color:var(--mut);line-height:1.5}
+.menu-pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px clamp(18px,3vw,40px);align-items:baseline;margin-top:clamp(34px,4vw,52px);padding:clamp(22px,3vw,30px);background:var(--card-2)}
+.menu-pick h4{font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);font-weight:400;color:var(--fg);white-space:nowrap}
+.menu-pick p{font-size:14px;line-height:1.8;color:var(--fg-2)}
+.menu-pick .note{display:block;margin-top:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--mut)}
+.menu-pick strong{color:var(--fg);font-weight:600}
+@media (max-width:900px){
+  .menu-cards{grid-template-columns:1fr}
+  .menu-plate{aspect-ratio:16/9}
+}
+@media (max-width:640px){
+  .menu-chapter-head .sub{margin-left:0;flex-basis:100%;padding-top:2px}
+  .menu-row{grid-template-columns:auto minmax(0,1fr)}
+  .menu-row .price{grid-column:1/-1;text-align:right;padding-top:8px}
+  .menu-pick{grid-template-columns:1fr}
+  .menu-pick h4{white-space:normal}
+}
 
 /* ── 첫 방문 주문 가이드 ────────────────────── */
 .gsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
@@ -522,8 +546,6 @@ a.rc-link:hover{color:var(--acc)}
   .gsteps{grid-template-columns:1fr 1fr}
   .gstep,.gstep:nth-child(4),.gstep:nth-child(5){grid-column:span 1}
   .gstep:nth-child(5){grid-column:span 2}
-  .menu-layout{grid-template-columns:1fr}
-  .menu-side{position:static;grid-template-columns:1fr 1fr;align-items:start}
   .services{grid-template-columns:1fr 1fr}
   .service:nth-child(3){padding-left:0;border-left:0}
   .service:nth-child(n+3){border-top:1px solid var(--rule-soft)}
@@ -554,12 +576,9 @@ a.rc-link:hover{color:var(--acc)}
   .facts dd{text-align:left;border-bottom:1px solid var(--rule-soft);padding-top:2px;padding-bottom:12px}
   .facts dl>*:nth-last-child(-n+2){border-bottom:1px solid var(--rule-soft)}
   .facts dl>*:last-child{border-bottom:0}
-  .menu-col caption::after{display:none}
   .rating-grid{grid-template-columns:1fr}
   .rating-card{min-height:0}
   .rc-score{padding-top:14px}
-  .menu-side{grid-template-columns:1fr}
-  .pair{grid-template-columns:1fr}
   .map-buttons{grid-template-columns:1fr}
 }
 @media (max-width:600px){
@@ -583,13 +602,17 @@ a.rc-link:hover{color:var(--acc)}
   .editorial-figure:hover img{transform:none}
 }</style>
 <!-- Structured data: restaurant (English) -->
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Restaurant",
   "@id": "https://chungchunbbq.github.io/en/#restaurant",
   "name": "Cheongchun Charcoal Dakgalbi (청춘숯불닭갈비 평택송탄본점)",
-  "alternateName": ["Cheongchun Charcoal Dakgalbi", "Cheongchun Sutbul Dakgalbi", "Cheongchun Charcoal Chicken BBQ", "청춘숯불닭갈비"],
+  "alternateName": [
+    "Cheongchun Charcoal Dakgalbi",
+    "Cheongchun Sutbul Dakgalbi",
+    "Cheongchun Charcoal Chicken BBQ",
+    "청춘숯불닭갈비"
+  ],
   "description": "Charcoal-grilled boneless chicken dakgalbi in the Songtan Market alley of Pyeongtaek, an 11–12 minute walk from Songtan Station Exit 1 and the closest charcoal BBQ to Osan Air Base's Songtan district. The chicken is pre-seared in a 400°C oven and finished by the guest at the table over binchotan-style charcoal on a wire grill — this is not stir-fried dakgalbi on a flat iron pan. 300 g of boneless meat per serving, minimum two servings per table, with salt, soy and marinated flavors mixable one serving at a time. Fishcake soup and steamed egg come with every table. Corkage is free for one bottle per table. Closed Sundays.",
   "url": "https://chungchunbbq.github.io/en/",
   "inLanguage": "en",
@@ -597,13 +620,16 @@ a.rc-link:hover{color:var(--acc)}
     "https://chungchunbbq.github.io/images/hero-table.jpg",
     "https://chungchunbbq.github.io/images/table-setting.jpg",
     "https://chungchunbbq.github.io/images/grill-dakgalbi.jpg",
-    "https://chungchunbbq.github.io/images/menu-board.jpg",
     "https://chungchunbbq.github.io/images/exterior.jpg"
   ],
   "logo": "https://chungchunbbq.github.io/images/logo.jpg",
   "telephone": "+82-31-662-8553",
   "priceRange": "₩14,000 per serving (₩₩)",
-  "servesCuisine": ["Korean BBQ", "Charcoal Dakgalbi", "Korean"],
+  "servesCuisine": [
+    "Korean BBQ",
+    "Charcoal Dakgalbi",
+    "Korean"
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "1F, 6 Tanhyeon-ro 336beon-gil",
@@ -612,7 +638,11 @@ a.rc-link:hover{color:var(--acc)}
     "postalCode": "17757",
     "addressCountry": "KR"
   },
-  "geo": {"@type": "GeoCoordinates", "latitude": 37.08172, "longitude": 127.05669},
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 37.08172,
+    "longitude": 127.05669
+  },
   "hasMap": "https://www.google.com/maps/search/?api=1&query=37.08172,127.05669",
   "sameAs": [
     "https://chungchunbbq.github.io/",
@@ -625,7 +655,14 @@ a.rc-link:hover{color:var(--acc)}
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
       "opens": "16:00",
       "closes": "23:00"
     }
@@ -635,13 +672,41 @@ a.rc-link:hover{color:var(--acc)}
   "currenciesAccepted": "KRW",
   "publicAccess": true,
   "amenityFeature": [
-    {"@type": "LocationFeatureSpecification", "name": "Reservations (Naver Booking, 2–12 guests)", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Group seating (4–12 people)", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "High chairs for children", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Parking in front after 6 pm", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Free corkage (1 bottle per table)", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Dogs allowed", "value": false}
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Reservations (Naver Booking, 2–12 guests)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Group seating (4–12 people)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "High chairs for children",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Wi-Fi",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Parking in front after 6 pm",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Free corkage (1 bottle per table)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Dogs allowed",
+      "value": false
+    }
   ],
   "hasMenu": {
     "@type": "Menu",
@@ -652,43 +717,126 @@ a.rc-link:hover{color:var(--acc)}
         "@type": "MenuSection",
         "name": "Mains (300 g boneless per serving)",
         "hasMenuItem": [
-          {"@type": "MenuItem", "name": "Marinated Charcoal Dakgalbi (Yangnyeom)", "description": "300 g boneless chicken, house marinade, mildly sweet and spicy", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Salt Charcoal Dakgalbi (Sogeum)", "description": "300 g boneless chicken, salt-grilled so the charcoal aroma comes through", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Soy Charcoal Dakgalbi (Ganjang)", "description": "300 g boneless chicken, savoury soy marinade, not spicy", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Salt-Grilled Chicken Neck Meat (Dakmoksal)", "description": "200 g, lean and springy chicken neck meat, salt only", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}}
+          {
+            "@type": "MenuItem",
+            "name": "Marinated Charcoal Dakgalbi (Yangnyeom)",
+            "description": "300 g boneless chicken, house marinade, mildly sweet and spicy",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Salt Charcoal Dakgalbi (Sogeum)",
+            "description": "300 g boneless chicken, salt-grilled so the charcoal aroma comes through",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Soy Charcoal Dakgalbi (Ganjang)",
+            "description": "300 g boneless chicken, savoury soy marinade, not spicy",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Salt-Grilled Chicken Neck Meat (Dakmoksal)",
+            "description": "200 g, lean and springy chicken neck meat, salt only",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          }
         ]
       },
       {
         "@type": "MenuSection",
         "name": "Sides and noodles",
         "hasMenuItem": [
-          {"@type": "MenuItem", "name": "Cheongchun Fire Chicken Feet (Bul-dakbal)", "description": "400 g, very spicy braised chicken feet", "offers": {"@type": "Offer", "price": "16000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Yeolmu Kimchi Cold Noodle Soup", "description": "Chilled broth with young radish kimchi and thin noodles", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Garak Noodles", "description": "Warm anchovy broth, thin wheat noodles, scallion and seaweed", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Fish Roe Rice Balls (Jumeokbap)", "description": "Rice, flying-fish roe, seaweed flakes and pickled radish — mix and roll by hand", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Cheese Fondue", "description": "Warm cheese dip for the grilled chicken", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Soybean Paste Stew (Doenjang-jjigae)", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Scorched Rice Soup (Nurungji)", "description": "Toasted rice in a hot earthenware pot", "offers": {"@type": "Offer", "price": "4000", "priceCurrency": "KRW"}}
-        ]
-      },
-      {
-        "@type": "MenuSection",
-        "name": "Drinks",
-        "hasMenuItem": [
-          {"@type": "MenuItem", "name": "Ilpum Jinro Soju 25%", "description": "Bottle", "offers": {"@type": "Offer", "price": "25000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Soju", "description": "Bottle", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Beer", "description": "Bottle", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Draft beer 300 ml", "offers": {"@type": "Offer", "price": "3000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Draft beer 500 ml", "offers": {"@type": "Offer", "price": "4500", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Chungha", "description": "Sparkling rice wine", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Jangsu Makgeolli", "description": "Unfiltered rice wine", "offers": {"@type": "Offer", "price": "4000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "Soft drink", "offers": {"@type": "Offer", "price": "2000", "priceCurrency": "KRW"}}
+          {
+            "@type": "MenuItem",
+            "name": "Cheongchun Fire Chicken Feet (Bul-dakbal)",
+            "description": "400 g, very spicy braised chicken feet",
+            "offers": {
+              "@type": "Offer",
+              "price": "16000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Yeolmu Kimchi Cold Noodle Soup",
+            "description": "Chilled broth with young radish kimchi and thin noodles",
+            "offers": {
+              "@type": "Offer",
+              "price": "6000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Garak Noodles",
+            "description": "Warm anchovy broth, thin wheat noodles, scallion and seaweed",
+            "offers": {
+              "@type": "Offer",
+              "price": "6000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Fish Roe Rice Balls (Jumeokbap)",
+            "description": "Rice, flying-fish roe, seaweed flakes and pickled radish — mix and roll by hand",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Cheese Fondue",
+            "description": "Warm cheese dip for the grilled chicken",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Soybean Paste Stew (Doenjang-jjigae)",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Scorched Rice Soup (Nurungji)",
+            "description": "Toasted rice in a hot earthenware pot",
+            "offers": {
+              "@type": "Offer",
+              "price": "4000",
+              "priceCurrency": "KRW"
+            }
+          }
         ]
       }
     ]
   }
-}
-</script>
+}</script>
 <!-- Structured data: FAQ (text matches the FAQ section below) -->
 <script type="application/ld+json">
 {
@@ -772,10 +920,6 @@ a.rc-link:hover{color:var(--acc)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <div class="wrap">
-
-
-
-
 <a class="brand" href="#top">
 <img alt="Cheongchun Charcoal Dakgalbi — home" class="brand-logo" decoding="async" height="234" src="../images/logo.png" width="1200"/>
 </a><nav aria-label="Main menu" class="nav">
@@ -797,27 +941,16 @@ a.rc-link:hover{color:var(--acc)}
 </header>
 <main id="main">
 <!-- ══ HERO ════════════════════════════════════ -->
-
 <!-- ══ AT A GLANCE ═════════════════════════════ -->
-
 <!-- ══ WHY / THE GRILL ═════════════════════════ -->
-
 <!-- ══ MENU ════════════════════════════════════ -->
-
 <!-- ══ FIRST-TIMER'S ORDER GUIDE ══════════════════ -->
-
 <!-- ══ TABLE SETTING ═══════════════════════════ -->
-
 <!-- ══ LAST BITE ═══════════════════════════════ -->
-
 <!-- ══ GETTING HERE ════════════════════════════ -->
-
 <!-- ══ BOOKING BAND ════════════════════════════ -->
-
 <!-- ══ FAQ ═════════════════════════════════════ -->
-
 <section class="hero" id="top">
-
 <div class="wrap hero-inner">
 <div class="hero-copy">
 <p class="eyebrow">Pyeongtaek · Songtan · Charcoal Dakgalbi</p>
@@ -843,7 +976,6 @@ a.rc-link:hover{color:var(--acc)}
 <a class="btn btn--ghost" href="#menu">See the menu</a>
 </div>
 <div class="hero-stats"><a class="stat" href="#reviews"><span>GOOGLE RATING</span><b>4.6 <span class="star">★</span></b><small>Naver 4.93 · Kakao 4.8</small></a><a class="stat" href="#about"><span>GRILL</span><b>Charcoal</b><small>wire grill at every table</small></a><a class="stat" href="#about"><span>SEAR</span><b>400°C sear</b><small>oven-seared, finished at your table</small></a><a class="stat" href="#visit"><span>STATION</span><b>12 min walk</b><small>from Songtan Stn Exit 1</small></a></div></div>
-
 <figure class="editorial-figure hero-fig"><img alt="Dakgalbi grilling on a wire grill over a charcoal brazier at Cheongchun, surrounded by side dishes" decoding="async" fetchpriority="high" height="788" src="../images/hero-table.jpg?v=20261214" width="1400"/><figcaption><span>FIG. 01</span><span>CHARCOAL · REAL CHARCOAL FIRE</span></figcaption></figure></div>
 <div class="hero-bar"><div class="wrap"><ul class="hero-bar-list">
 <li><span>Hours</span><b>Mon–Sat 4–11 pm<small>Closed Sundays</small></b></li>
@@ -897,98 +1029,11 @@ a.rc-link:hover{color:var(--acc)}
 </div>
 </div>
 </section><section class="section" id="menu">
-<div class="wrap">
-<div class="section-head">
+<div class="wrap"><div class="section-head">
 <p class="kicker">Menu &amp; prices</p>
-<h2>The full menu, in English</h2>
-<p class="lead">
-        Every item on the restaurant's menu board, with prices in Korean won (KRW). Dakgalbi is priced per serving;
-        one serving is 300 g of boneless chicken.
-      </p>
-</div>
-<div class="menu-layout">
-<div class="menu-col">
-<table class="menu-group">
-<caption data-sub="MAIN · 300 g BONELESS">Mains</caption>
-<thead>
-<tr><th scope="col">Item</th><th scope="col">Weight</th><th scope="col">Price</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Marinated Charcoal Dakgalbi<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">양념숯불닭갈비 · yangnyeom</span></th><td class="w">300 g</td><td>₩14,000</td></tr>
-<tr><th scope="row">Salt Charcoal Dakgalbi<span class="menu-tag">Most ordered</span><br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">소금숯불닭갈비 · sogeum</span></th><td class="w">300 g</td><td>₩14,000</td></tr>
-<tr><th scope="row">Soy Charcoal Dakgalbi<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">간장숯불닭갈비 · ganjang</span></th><td class="w">300 g</td><td>₩14,000</td></tr>
-<tr><th scope="row">Salt-Grilled Chicken Neck Meat<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">소금숯불닭목살 · dakmoksal</span></th><td class="w">200 g</td><td>₩14,000</td></tr>
-</tbody>
-</table>
-<table class="menu-group">
-<caption data-sub="SIDES &amp; FINISHERS">Sides &amp; noodles</caption>
-<thead>
-<tr><th scope="col">Item</th><th scope="col">Notes</th><th scope="col">Price</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Cheongchun Fire Chicken Feet<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">청춘불닭발</span></th><td class="w">400 g · very spicy</td><td>₩16,000</td></tr>
-<tr><th scope="row">Yeolmu Kimchi Cold Noodle Soup<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">열무김치말이국수</span></th><td class="w">cold</td><td>₩6,000</td></tr>
-<tr><th scope="row">Garak Noodles<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">가락국수</span></th><td class="w">warm broth</td><td>₩6,000</td></tr>
-<tr><th scope="row">Fish Roe Rice Balls<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">주먹밥</span></th><td class="w">mix &amp; roll</td><td>₩5,000</td></tr>
-<tr><th scope="row">Cheese Fondue<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">퐁듀치즈</span></th><td class="w">for dipping</td><td>₩5,000</td></tr>
-<tr><th scope="row">Soybean Paste Stew<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">된장찌개</span></th><td class="w">—</td><td>₩5,000</td></tr>
-<tr><th scope="row">Scorched Rice Soup<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">누룽지</span></th><td class="w">earthenware pot</td><td>₩4,000</td></tr>
-</tbody>
-</table>
-<table class="menu-group">
-<caption data-sub="DRINKS &amp; BEVERAGES">Drinks</caption>
-<thead>
-<tr><th scope="col">Item</th><th scope="col">Serving</th><th scope="col">Price</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Ilpum Jinro Soju 25%<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">일품진로</span></th><td class="w">bottle</td><td>₩25,000</td></tr>
-<tr><th scope="row">Soju<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">소주</span></th><td class="w">bottle</td><td>₩5,000</td></tr>
-<tr><th scope="row">Beer<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">맥주</span></th><td class="w">bottle</td><td>₩5,000</td></tr>
-<tr><th scope="row">Draft beer<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">생맥주</span></th><td class="w">300 ml</td><td>₩3,000</td></tr>
-<tr><th scope="row">Draft beer<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">생맥주</span></th><td class="w">500 ml</td><td>₩4,500</td></tr>
-<tr><th scope="row">Chungha<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">청하</span></th><td class="w">sparkling rice wine</td><td>₩6,000</td></tr>
-<tr><th scope="row">Jangsu Makgeolli<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">장수막걸리</span></th><td class="w">rice wine</td><td>₩4,000</td></tr>
-<tr><th scope="row">Soft drink<br/><span style="font-weight:400;color:var(--muted);font-size:13.5px">음료</span></th><td class="w">—</td><td>₩2,000</td></tr>
-</tbody>
-</table>
-<div class="menu-note">
-<b>Good to know before you order</b>
-<ul>
-<li><b>Minimum 2 servings per table</b> — mix and match flavors, one serving each (e.g. one salt + one marinated).</li>
-<li>300 g is <b>boneless</b> weight; chicken neck meat is 200 g.</li>
-<li><b>No fried rice.</b> Finish with rice balls, noodles or scorched rice soup.</li>
-<li>Fishcake soup and steamed egg come with every table, <b>at no charge</b>.</li>
-<li>The printed menu is in Korean — this page is the full English version. Point to an item or say <i>sogeum</i>, <i>ganjang</i>, <i>yangnyeom</i>.</li>
-<li>Dine-in only. No takeout or delivery.</li>
-</ul>
-</div>
-<div class="pair">
-<figure>
-<img alt="Marinated boneless dakgalbi, 300 g, on a dark tray with king oyster mushrooms and shishito peppers" decoding="async" height="750" loading="lazy" src="../images/marinated-raw.jpg?v=20261214" width="1000"/>
-<figcaption>Marinated dakgalbi, 300 g — mushrooms &amp; shishito peppers on the side</figcaption>
-</figure>
-<figure>
-<img alt="Salt-grilled chicken neck meat, 200 g, with king oyster mushrooms and shishito peppers on a dark tray" decoding="async" height="750" loading="lazy" src="../images/salt-moksal.jpg?v=20261214" width="1000"/>
-<figcaption>Salt chicken neck meat, 200 g — dakmoksal</figcaption>
-</figure>
-</div>
-</div>
-<aside class="menu-side">
-<figure>
-<img alt="The restaurant's printed menu board with mains, sides and drink prices in Korean" decoding="async" height="1050" loading="lazy" src="../images/menu-board.jpg?v=20261214" width="1400"/>
-<figcaption>The printed menu board (Korean, photographed June 2026)</figcaption>
-</figure>
-<div class="pick">
-<h4>First time here?</h4>
-<p>
-            Order <strong>one salt and one marinated</strong> serving, then share fish-roe rice balls and a
-            yeolmu kimchi cold noodle soup. You get the plain charcoal flavor first and the sweet-spicy one second.
-            <span style="color:var(--muted);font-size:13px">(about ₩39,000 for two)</span>
-</p>
-</div>
-</aside>
-</div>
-</div>
+<h2>The menu, in English</h2>
+<p class="lead">Only what we cook over real charcoal. Dakgalbi is priced per serving — 300 g boneless — and a table orders from two servings.</p>
+</div><div class="menu-board"><div class="menu-chapter"><div class="menu-chapter-head"><p class="no">01</p><h3>Over the charcoal</h3><p class="sub">MAIN · 300 g BONELESS</p></div><div class="menu-cards"><article class="menu-card"><figure class="menu-card-fig"><img alt="300 g of marinated boneless dakgalbi with king oyster mushrooms and shishito peppers on a dark plate" decoding="async" height="750" loading="lazy" src="../images/marinated-raw.jpg" width="1000"/><figcaption><span>FIG. 05</span><span>300 g · boneless</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>Marinated Charcoal Dakgalbi</h4><span class="kana" lang="ko">양념숯불닭갈비 · yang-nyeom</span><span class="menu-tag">SIGNATURE</span></div><p class="menu-card-desc">Boneless chicken marinated in our own house sauce, seared first in a 400°C oven, then finished on the wire grill. Charcoal smoke with a sweet-spicy edge.</p><p class="menu-card-price">₩14,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="300 g of salt-seasoned charcoal dakgalbi with king oyster mushrooms and peppers on a dark plate" decoding="async" height="750" loading="lazy" src="../images/menu-salt.jpg" width="1000"/><figcaption><span>FIG. 06</span><span>300 g · boneless</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>Salt Charcoal Dakgalbi</h4><span class="kana" lang="ko">소금숯불닭갈비 · so-geum</span><span class="menu-tag">MOST ORDERED</span></div><p class="menu-card-desc">What most first-time tables order. Seasoned with salt alone, so the charcoal aroma and the chew of the meat come through clean.</p><p class="menu-card-price">₩14,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="300 g of glossy soy-marinated charcoal dakgalbi on a dark plate" decoding="async" height="750" loading="lazy" src="../images/menu-soy.jpg" width="1000"/><figcaption><span>FIG. 07</span><span>300 g · boneless</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>Soy Charcoal Dakgalbi</h4><span class="kana" lang="ko">간장숯불닭갈비 · gan-jang</span></div><p class="menu-card-desc">Less heat, more depth. A lightly soy-marinated dakgalbi that suits a family table.</p><p class="menu-card-price">₩14,000</p></div></article><article class="menu-card"><div class="menu-plate"><p class="mono">NECK MEAT · SALT</p><p class="plate-name">Salt-grilled Chicken Neck</p><p class="note">200 g · grilled over real charcoal</p></div><div class="menu-card-body"><p class="menu-card-desc">Chicken neck meat, hand-seasoned and grilled over charcoal. 200 g of tender, lightly salted bites.</p><p class="menu-card-price">₩14,000</p></div></article></div></div><div class="menu-chapter"><div class="menu-chapter-head"><p class="no">02</p><h3>Sides &amp; finishers</h3><p class="sub">SIDES &amp; FINISHERS</p></div><div class="menu-cards"><article class="menu-card"><figure class="menu-card-fig"><img alt="400 g of spicy grilled chicken feet with pickled radish and peppers on a dark plate" decoding="async" height="750" loading="lazy" src="../images/menu-dakbal.jpg" width="1000"/><figcaption><span>FIG. 08</span><span>400 g</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>Cheongchun Spicy Chicken Feet</h4><span class="kana" lang="ko">청춘불닭발 · bul-dakbal</span><span class="menu-tag">BEST</span></div><p class="menu-card-desc">Tender chicken feet in a fiery, peppery broth — the hot plate to share alongside the grill. 400 g.</p><p class="menu-card-price">₩16,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="A bowl of chilled noodles in young-radish kimchi broth" decoding="async" height="750" loading="lazy" src="../images/makguksu.jpg" width="1000"/><figcaption><span>FIG. 09</span><span>1 serving</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>Yeolmu Kimchi Chilled Noodles</h4><span class="kana" lang="ko">열무김치말이국수</span></div><p class="menu-card-desc">Chilled noodles in broth made from our own young-radish kimchi. Cool and clean after the grill.</p><p class="menu-card-price">₩6,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="A bowl of warm garak guksu noodles topped with scallion, seaweed and sesame" decoding="async" height="750" loading="lazy" src="../images/garakguksu.jpg" width="1000"/><figcaption><span>FIG. 10</span><span>1 serving</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>Garak Guksu</h4><span class="kana" lang="ko">가락국수</span></div><p class="menu-card-desc">Warm noodles in a light broth with scallion and seaweed — the comforting last bowl.</p><p class="menu-card-price">₩6,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="Rice, flying-fish roe and seaweed for hand-rolled rice balls in a white bowl" decoding="async" height="750" loading="lazy" src="../images/jumeokbap.jpg" width="1000"/><figcaption><span>FIG. 11</span><span>1 serving</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>Jumeokbap Rice Balls</h4><span class="kana" lang="ko">주먹밥</span></div><p class="menu-card-desc">Flying-fish roe, seaweed and pickled radish, mixed by hand in gloves at the table. The dependable side that calms the heat.</p><p class="menu-card-price">₩5,000</p></div></article></div><div class="menu-list"><div class="menu-row"><span class="no">S-05</span><div><h4>Cheese Fondue<span class="kana" lang="ko">퐁듀치즈</span><span class="w">1 plate</span></h4><p class="desc">A rich, savoury cheese fondue for dipping the spicy dakgalbi. Also served as a perk when you book on Naver.</p></div><p class="price">₩5,000</p></div><div class="menu-row"><span class="no">S-06</span><div><h4>Soybean Paste Stew<span class="kana" lang="ko">된장찌개 · doenjang jjigae</span><span class="w">1 serving</span></h4><p class="desc">A bubbling soybean-paste stew — a warm, savoury spoonful to settle the palate.</p></div><p class="price">₩5,000</p></div><div class="menu-row"><span class="no">S-07</span><div><h4>Nurungji<span class="kana" lang="ko">누룽지</span><span class="w">earthen pot</span></h4><p class="desc">Scorched-rice soup served in an earthen pot — the toasty last note of the meal.</p></div><p class="price">₩4,000</p></div></div></div></div><div class="menu-note"><b>Before you order</b><ul><li>Dakgalbi is ordered <b>from two servings per table in total</b>. You can choose the flavour one serving at a time.</li><li>One serving is <b>300 g of boneless</b> meat; chicken neck meat is 200 g.</li><li><b>There is no fried rice.</b> Finish with rice balls, noodles or nurungji.</li><li>Fishcake soup and steamed egg <b>come with the table setting</b>.</li><li>Drinks are not listed here — <b>please ask staff in the store</b>.</li></ul></div><div class="menu-pick"><h4>First time here?</h4><p>Order <strong>one salt and one marinated</strong> serving, then share rice balls and yeolmu kimchi noodles — plain first, sweet-spicy second.<span class="note">about ₩39,000 for two</span></p></div></div>
 </section><section class="section section--coal" id="about">
 <div class="wrap">
 <div class="section-head">
@@ -1176,21 +1221,18 @@ a.rc-link:hover{color:var(--acc)}
 </div>
 <div class="finish">
 <article>
-<img alt="Rice ball ingredients with flying-fish roe and seaweed in a white bowl" decoding="async" height="750" loading="lazy" src="../images/jumeokbap.jpg?v=20261214" width="1000"/>
 <div class="body">
 <h3>Fish roe rice balls <em>₩5,000</em></h3>
 <p>Rice, flying-fish roe, seaweed and pickled radish. Put on the gloves, mix and roll — best with the last pieces of chicken.</p>
 </div>
 </article>
 <article>
-<img alt="Cold yeolmu kimchi noodle soup with ice in the broth" decoding="async" height="750" loading="lazy" src="../images/makguksu.jpg?v=20261214" width="1000"/>
 <div class="body">
 <h3>Yeolmu kimchi noodles <em>₩6,000</em></h3>
 <p>Chilled, tangy and a little spicy — the reset after charcoal-grilled chicken. Garak noodles ₩6,000 too.</p>
 </div>
 </article>
 <article>
-<img alt="Garak noodles in a dark bowl with scallion, seaweed and sesame" decoding="async" height="750" loading="lazy" src="../images/garakguksu.jpg?v=20261214" width="1000"/>
 <div class="body">
 <h3>Garak noodles <em>₩6,000</em></h3>
 <p>Warm anchovy broth with thin noodles — the choice on a cold night. Scorched rice soup (nurungji) ₩4,000 is the other warm finish.</p>

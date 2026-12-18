@@ -48,9 +48,9 @@ document.addEventListener('click',function(e){
 });
 </script>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0a08'/%3E%3Cpath d='M32 12c6 7 2 12 0 16-3-4-7-9 0-16z' fill='%23e4572e'/%3E%3Cpath d='M20 30h24l-4 22H24z' fill='%23f6eedf'/%3E%3C/svg%3E" rel="icon"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+KR:wght@300;400;500&amp;display=swap">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+KR:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
 <style>/* ────────────────────────────────────────────────
    청춘숯불닭갈비 평택송탄본점 — 공식 홈페이지
    2026-12-18 리디자인 · Doma Hongdae editorial style
@@ -285,38 +285,62 @@ main{display:block}
 .process p{margin-top:8px;font-size:13.5px;line-height:1.75;color:var(--mut)}
 
 /* ── 메뉴 ──────────────────────────────────── */
-.menu-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(40px,5vw,64px)}
-.menu-col{min-width:0}
-.menu-col table{width:100%;border-collapse:collapse}
-.menu-group+.menu-group{margin-top:clamp(34px,4vw,52px)}
-.menu-col caption{caption-side:top;text-align:left;font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);font-weight:400;color:var(--fg);letter-spacing:-.01em;padding:0 0 12px;border-bottom:1px solid var(--fg)}
-.menu-col caption::after{content:attr(data-sub);float:right;padding-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:400;line-height:1.3}
-.menu-col thead th{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:left;padding:12px 0 8px;border-bottom:1px solid var(--rule-soft)}
-.menu-col thead th:nth-child(2){text-align:center}
-.menu-col thead th:last-child{text-align:right}
-.menu-col tbody th{text-align:left;font-family:var(--serif);font-weight:500;font-size:clamp(18px,1.7vw,22px);line-height:1.3;color:var(--fg);letter-spacing:0;padding:14px 0;border-bottom:1px dotted var(--rule);vertical-align:baseline}
-.menu-col tbody td{padding:14px 0;border-bottom:1px dotted var(--rule);font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);color:var(--fg);text-align:right;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;vertical-align:baseline}
-.menu-col tbody td.w{text-align:center;font-family:var(--mono);font-size:11px;color:var(--mut);width:92px;letter-spacing:.02em;white-space:normal}
-.menu-col tbody td em{font-style:normal;font-family:var(--sans);font-size:11.5px;color:var(--mut);margin-left:2px}
-.menu-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.08em;color:#fff;background:var(--acc);padding:3px 7px;margin-left:8px;vertical-align:3px;line-height:1.1}
+.menu-board{display:grid;gap:clamp(50px,6.5vw,88px);margin-top:clamp(40px,5vw,64px)}
+.menu-chapter{min-width:0}
+.menu-chapter-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:12px;border-bottom:1px solid var(--fg)}
+.menu-chapter-head .no{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--acc)}
+.menu-chapter-head h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:400;line-height:1.15;letter-spacing:-.01em;color:var(--fg)}
+.menu-chapter-head .sub{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);line-height:1.4}
+.menu-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.4vw,48px);margin-top:clamp(24px,3vw,38px)}
+.menu-card{display:flex;flex-direction:column;min-width:0}
+.menu-card-fig{margin:0;min-width:0}
+.menu-card-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--card-2)}
+.menu-card-fig figcaption{display:flex;justify-content:space-between;gap:14px;padding-top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);line-height:1.4}
+.menu-card-fig figcaption span:last-child{text-transform:none;letter-spacing:.08em;white-space:nowrap}
+.menu-card-body{display:flex;flex-direction:column;flex:1 1 auto;margin-top:14px;padding-top:15px;border-top:1px solid var(--fg)}
+.menu-card-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.menu-card-name h4{font-family:var(--serif);font-size:clamp(21px,2vw,27px);font-weight:400;line-height:1.2;color:var(--fg);letter-spacing:-.005em}
+.menu-card-name .kana{font-family:var(--sans);font-size:11.5px;letter-spacing:.01em;color:var(--mut)}
+.menu-card-desc{margin-top:10px;font-size:14px;line-height:1.8;color:var(--mut)}
+.menu-card-price{margin-top:auto;padding-top:16px;font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);color:var(--fg);font-variant-numeric:lining-nums tabular-nums}
+.menu-card-price span{margin-left:3px;font-family:var(--sans);font-size:11.5px;color:var(--mut)}
+.menu-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.08em;color:#fff;background:var(--acc);padding:3px 7px;line-height:1.1}
+.menu-plate{display:flex;flex-direction:column;justify-content:space-between;gap:18px;aspect-ratio:4/3;padding:clamp(20px,2.4vw,32px);background-color:var(--coal);background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.055) 0 1px,rgba(255,255,255,0) 1px 13px);color:#fff}
+.menu-plate .mono{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a8a29a}
+.menu-plate .mono::before{content:"";display:inline-block;width:18px;height:1px;background:#c5323d;vertical-align:middle;margin-right:9px}
+.menu-plate .plate-name{font-family:var(--serif);font-size:clamp(26px,2.9vw,40px);line-height:1.16;letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.menu-plate .note{font-size:12.5px;line-height:1.7;color:#c9c5bf}
+.menu-list{margin-top:clamp(24px,3vw,38px);border-top:1px solid var(--fg)}
+.menu-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 20px;align-items:start;padding:17px 0;border-bottom:1px dotted var(--rule)}
+.menu-row .no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--acc);padding-top:6px}
+.menu-row h4{font-family:var(--serif);font-size:clamp(18px,1.7vw,22px);font-weight:400;line-height:1.3;color:var(--fg)}
+.menu-row h4 .kana{margin-left:8px;font-family:var(--sans);font-size:11.5px;color:var(--mut)}
+.menu-row h4 .w{margin-left:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);vertical-align:2px}
+.menu-row .desc{margin-top:6px;font-size:13.5px;line-height:1.75;color:var(--mut);max-width:62ch}
+.menu-row .price{font-family:var(--serif);font-size:clamp(17px,1.6vw,20px);white-space:nowrap;color:var(--fg);font-variant-numeric:lining-nums tabular-nums;padding-top:1px}
+.menu-row .price span{margin-left:2px;font-family:var(--sans);font-size:11px;color:var(--mut)}
 .menu-note{margin-top:28px;padding:20px 0 0;border:0;border-top:1px solid var(--fg);background:none;font-size:13.5px;line-height:1.8;color:var(--fg-2)}
 .menu-note>b{display:block;font-family:var(--serif);font-size:19px;font-weight:500;color:var(--fg);margin-bottom:8px}
 .menu-note ul{display:grid;gap:5px}
 .menu-note li{padding-left:14px;position:relative}
 .menu-note li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:1px;background:var(--acc)}
 .menu-note li b{display:inline;font-family:var(--sans);font-size:inherit;font-weight:600;color:var(--fg)}
-.menu-side{position:sticky;top:104px;display:grid;gap:22px}
-.menu-side figure{margin:0;background:none}
-.menu-side figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.menu-side figcaption{padding:10px 0 0;font-size:11px;color:var(--mut);line-height:1.5;font-family:var(--mono);letter-spacing:.02em}
-.pick{padding:22px;background:var(--card-2)}
-.pick h4{font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
-.pick p{margin-top:10px;font-size:13.5px;line-height:1.8;color:var(--fg-2)}
-.pick strong{color:var(--fg);font-weight:600}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.pair figure{margin:0;background:none}
-.pair img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.pair figcaption{padding:8px 0 0;font-size:11px;color:var(--mut);line-height:1.5}
+.menu-pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px clamp(18px,3vw,40px);align-items:baseline;margin-top:clamp(34px,4vw,52px);padding:clamp(22px,3vw,30px);background:var(--card-2)}
+.menu-pick h4{font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);font-weight:400;color:var(--fg);white-space:nowrap}
+.menu-pick p{font-size:14px;line-height:1.8;color:var(--fg-2)}
+.menu-pick .note{display:block;margin-top:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--mut)}
+.menu-pick strong{color:var(--fg);font-weight:600}
+@media (max-width:900px){
+  .menu-cards{grid-template-columns:1fr}
+  .menu-plate{aspect-ratio:16/9}
+}
+@media (max-width:640px){
+  .menu-chapter-head .sub{margin-left:0;flex-basis:100%;padding-top:2px}
+  .menu-row{grid-template-columns:auto minmax(0,1fr)}
+  .menu-row .price{grid-column:1/-1;text-align:right;padding-top:8px}
+  .menu-pick{grid-template-columns:1fr}
+  .menu-pick h4{white-space:normal}
+}
 
 /* ── 첫 방문 주문 가이드 ────────────────────── */
 .gsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
@@ -519,8 +543,6 @@ a.rc-link:hover{color:var(--acc)}
   .gsteps{grid-template-columns:1fr 1fr}
   .gstep,.gstep:nth-child(4),.gstep:nth-child(5){grid-column:span 1}
   .gstep:nth-child(5){grid-column:span 2}
-  .menu-layout{grid-template-columns:1fr}
-  .menu-side{position:static;grid-template-columns:1fr 1fr;align-items:start}
   .services{grid-template-columns:1fr 1fr}
   .service:nth-child(3){padding-left:0;border-left:0}
   .service:nth-child(n+3){border-top:1px solid var(--rule-soft)}
@@ -551,12 +573,9 @@ a.rc-link:hover{color:var(--acc)}
   .facts dd{text-align:left;border-bottom:1px solid var(--rule-soft);padding-top:2px;padding-bottom:12px}
   .facts dl>*:nth-last-child(-n+2){border-bottom:1px solid var(--rule-soft)}
   .facts dl>*:last-child{border-bottom:0}
-  .menu-col caption::after{display:none}
   .rating-grid{grid-template-columns:1fr}
   .rating-card{min-height:0}
   .rc-score{padding-top:14px}
-  .menu-side{grid-template-columns:1fr}
-  .pair{grid-template-columns:1fr}
   .map-buttons{grid-template-columns:1fr}
 }
 @media (max-width:600px){
@@ -580,28 +599,52 @@ a.rc-link:hover{color:var(--acc)}
   .editorial-figure:hover img{transform:none}
 }</style>
 <!-- 구조화 데이터: 매장(Restaurant) + 메뉴(Menu) -->
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Restaurant",
   "@id": "https://chungchunbbq.github.io/#restaurant",
   "name": "청춘숯불닭갈비 평택송탄본점",
-  "alternateName": ["청춘숯불닭갈비", "청춘 숯불 닭갈비", "청춘숯불닭갈비 송탄점"],
+  "alternateName": [
+    "청춘숯불닭갈비",
+    "청춘 숯불 닭갈비",
+    "청춘숯불닭갈비 송탄점"
+  ],
   "description": "경기도 평택시 지산동, 송탄시장(송북시장) 골목에 있는 참숯 숯불닭갈비 전문점. 평택 닭갈비·송탄 맛집·지산동 맛집·송탄시장 맛집을 찾을 때 만나는 송탄의 숯불구이집으로, 주방 400도 화덕에서 초벌한 닭갈비를 테이블 참숯 화로 위 석쇠에 올려 직접 구워 먹는다. 양념·소금·간장 닭갈비를 1인분 300g 순살로, 소금숯불닭목살은 200g으로 내며, 주문은 테이블 합계 2인분부터이고 맛은 1인분씩 고를 수 있다. 송탄 닭발을 찾는 분을 위한 청춘불닭발(400g 16,000원)도 사이드로 낸다. 어묵탕과 계란찜이 기본 상차림에 나오고, 마무리 메뉴는 날치알 주먹밥·열무김치말이국수·가락국수·누룽지다. 매주 일요일 정기휴무.",
-  "keywords": ["청춘숯불닭갈비", "송탄닭갈비", "송탄닭갈비맛집", "송탄맛집", "평택닭갈비", "지산동맛집", "지산동닭갈비", "송탄시장맛집", "송탄닭발", "청춘불닭발", "참숯 숯불닭갈비", "송탄역 맛집", "평택 가족외식", "평택 회식"],
+  "keywords": [
+    "청춘숯불닭갈비",
+    "송탄닭갈비",
+    "송탄닭갈비맛집",
+    "송탄맛집",
+    "평택닭갈비",
+    "지산동맛집",
+    "지산동닭갈비",
+    "송탄시장맛집",
+    "송탄닭발",
+    "청춘불닭발",
+    "참숯 숯불닭갈비",
+    "송탄역 맛집",
+    "평택 가족외식",
+    "평택 회식"
+  ],
   "url": "https://chungchunbbq.github.io/",
   "inLanguage": "ko",
   "image": [
     "https://chungchunbbq.github.io/images/hero-table.jpg",
     "https://chungchunbbq.github.io/images/table-setting.jpg",
     "https://chungchunbbq.github.io/images/grill-dakgalbi.jpg",
-    "https://chungchunbbq.github.io/images/menu-board.jpg",
     "https://chungchunbbq.github.io/images/exterior.jpg"
   ],
   "logo": "https://chungchunbbq.github.io/images/logo.jpg",
   "telephone": "+82-31-662-8553",
   "priceRange": "1인분 14,000원~ (₩₩)",
-  "servesCuisine": ["숯불닭갈비", "닭갈비", "닭발", "닭요리", "한식", "숯불구이"],
+  "servesCuisine": [
+    "숯불닭갈비",
+    "닭갈비",
+    "닭발",
+    "닭요리",
+    "한식",
+    "숯불구이"
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "탄현로336번길 6 1층",
@@ -622,7 +665,14 @@ a.rc-link:hover{color:var(--acc)}
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
       "opens": "16:00",
       "closes": "23:00"
     }
@@ -632,13 +682,41 @@ a.rc-link:hover{color:var(--acc)}
   "currenciesAccepted": "KRW",
   "publicAccess": true,
   "amenityFeature": [
-    {"@type": "LocationFeatureSpecification", "name": "예약", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "단체석(4~12명)", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "유아의자", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "무선 인터넷", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "주차(저녁 6시 이후 가게 앞)", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "콜키지 프리(테이블당 1병)", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "반려동물 동반", "value": false}
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "예약",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "단체석(4~12명)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "유아의자",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "무선 인터넷",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "주차(저녁 6시 이후 가게 앞)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "콜키지 프리(테이블당 1병)",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "반려동물 동반",
+      "value": false
+    }
   ],
   "hasMenu": {
     "@type": "Menu",
@@ -649,43 +727,124 @@ a.rc-link:hover{color:var(--acc)}
         "@type": "MenuSection",
         "name": "메인 메뉴 (1인분 300g 순살)",
         "hasMenuItem": [
-          {"@type": "MenuItem", "name": "양념숯불닭갈비", "description": "300g 순살, 매콤달콤한 수제 양념", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "소금숯불닭갈비", "description": "300g 순살, 참숯 향을 그대로 느끼는 소금구이", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "간장숯불닭갈비", "description": "300g 순살, 짭짤하고 부드러운 간장 양념", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "소금숯불닭목살", "description": "200g, 담백한 닭목살 소금구이", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}}
+          {
+            "@type": "MenuItem",
+            "name": "양념숯불닭갈비",
+            "description": "300g 순살, 매콤달콤한 수제 양념",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "소금숯불닭갈비",
+            "description": "300g 순살, 참숯 향을 그대로 느끼는 소금구이",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "간장숯불닭갈비",
+            "description": "300g 순살, 짭짤하고 부드러운 간장 양념",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "소금숯불닭목살",
+            "description": "200g, 담백한 닭목살 소금구이",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          }
         ]
       },
       {
         "@type": "MenuSection",
         "name": "사이드 메뉴",
         "hasMenuItem": [
-          {"@type": "MenuItem", "name": "청춘불닭발", "description": "400g, 매콤한 닭발", "offers": {"@type": "Offer", "price": "16000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "열무김치말이국수", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "가락국수", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "주먹밥", "description": "날치알·김가루·단무지를 비벼 먹는 마무리 주먹밥", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "퐁듀치즈", "description": "고소한 치즈 퐁듀", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "된장찌개", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "누룽지", "description": "뚝배기 누룽지탕", "offers": {"@type": "Offer", "price": "4000", "priceCurrency": "KRW"}}
-        ]
-      },
-      {
-        "@type": "MenuSection",
-        "name": "주류 및 음료",
-        "hasMenuItem": [
-          {"@type": "MenuItem", "name": "일품진로 25도", "offers": {"@type": "Offer", "price": "25000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "소주", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "맥주", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "생맥주 300cc", "offers": {"@type": "Offer", "price": "3000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "생맥주 500cc", "offers": {"@type": "Offer", "price": "4500", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "청하", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "장수막걸리", "offers": {"@type": "Offer", "price": "4000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "음료", "offers": {"@type": "Offer", "price": "2000", "priceCurrency": "KRW"}}
+          {
+            "@type": "MenuItem",
+            "name": "청춘불닭발",
+            "description": "400g, 매콤한 닭발",
+            "offers": {
+              "@type": "Offer",
+              "price": "16000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "열무김치말이국수",
+            "offers": {
+              "@type": "Offer",
+              "price": "6000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "가락국수",
+            "offers": {
+              "@type": "Offer",
+              "price": "6000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "주먹밥",
+            "description": "날치알·김가루·단무지를 비벼 먹는 마무리 주먹밥",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "퐁듀치즈",
+            "description": "고소한 치즈 퐁듀",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "된장찌개",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "누룽지",
+            "description": "뚝배기 누룽지탕",
+            "offers": {
+              "@type": "Offer",
+              "price": "4000",
+              "priceCurrency": "KRW"
+            }
+          }
         ]
       }
     ]
   }
-}
-</script>
+}</script>
 <!-- 구조화 데이터: 자주 묻는 질문 -->
 <script type="application/ld+json">
 {
@@ -779,10 +938,6 @@ a.rc-link:hover{color:var(--acc)}
 <a class="skip" href="#main">본문으로 바로 가기</a>
 <header class="site-head">
 <div class="wrap">
-
-
-
-
 <a class="brand" href="#top">
 <img alt="청춘숯불닭갈비 평택송탄본점 홈으로" class="brand-logo" decoding="async" height="234" src="images/logo.png" width="1200"/>
 </a><nav aria-label="주요 메뉴" class="nav">
@@ -804,27 +959,16 @@ a.rc-link:hover{color:var(--acc)}
 </header>
 <main id="main">
 <!-- ══ 히어로 ══════════════════════════════════ -->
-
 <!-- ══ 한눈에 보기 ═════════════════════════════ -->
-
 <!-- ══ 가게 이야기 ═════════════════════════════ -->
-
 <!-- ══ 메뉴 ════════════════════════════════════ -->
-
 <!-- ══ 첫 방문 주문 가이드 ═════════════════════ -->
-
 <!-- ══ 상차림 · 서비스 ═════════════════════════ -->
-
 <!-- ══ 마무리 ══════════════════════════════════ -->
-
 <!-- ══ 오시는 길 ═══════════════════════════════ -->
-
 <!-- ══ 예약 밴드 ═══════════════════════════════ -->
-
 <!-- ══ FAQ ═════════════════════════════════════ -->
-
 <section class="hero" id="top">
-
 <div class="wrap hero-inner">
 <div class="hero-copy">
 <p class="eyebrow">평택 송탄 · 참숯 숯불닭갈비</p>
@@ -849,7 +993,6 @@ a.rc-link:hover{color:var(--acc)}
 <a class="btn btn--ghost" href="#menu">메뉴·가격 보기</a>
 </div>
 <div class="hero-stats"><a class="stat" href="#reviews"><span>GOOGLE RATING</span><b>4.6 <span class="star">★</span></b><small>Naver 4.93 · Kakao 4.8</small></a><a class="stat" href="#about"><span>GRILL</span><b>참숯 화로</b><small>석쇠에 올려 직접 굽는 숯불</small></a><a class="stat" href="#about"><span>SEAR</span><b>400°C 화덕</b><small>초벌 후 테이블에서 마무리</small></a><a class="stat" href="#visit"><span>STATION</span><b>송탄역 12분</b><small>1번 출구 도보 11~12분</small></a></div></div>
-
 <figure class="editorial-figure hero-fig"><img alt="참숯 화로 위 석쇠에 올린 숯불닭갈비를 집게로 굽는 모습과 곁들임 반찬이 차려진 청춘숯불닭갈비 한 상" decoding="async" fetchpriority="high" height="788" src="images/hero-table.jpg?v=20261214" width="1400"/><figcaption><span>FIG. 01</span><span>CHARCOAL · 참숯 화로</span></figcaption></figure></div>
 <div class="hero-bar"><div class="wrap"><ul class="hero-bar-list">
 <li><span>영업시간</span><b>월–토 16:00–23:00<small>매주 일요일 정기휴무</small></b></li>
@@ -900,94 +1043,11 @@ a.rc-link:hover{color:var(--acc)}
 </div>
 </div>
 </section><section class="section" id="menu">
-<div class="wrap">
-<div class="section-head">
+<div class="wrap"><div class="section-head">
 <p class="kicker">Menu &amp; Price</p>
 <h2>메뉴와 가격</h2>
-<p class="lead">
-        매장에 게시된 메뉴판 그대로입니다. 닭갈비 가격은 1인분 기준이며, 1인분 300g은 뼈 무게를 뺀 순살 무게입니다.
-      </p>
-</div>
-<div class="menu-layout">
-<div class="menu-col">
-<table class="menu-group">
-<caption data-sub="MAIN · 300 g BONELESS">메인 메뉴</caption>
-<thead>
-<tr><th scope="col">메뉴</th><th scope="col">중량</th><th scope="col">가격</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">양념숯불닭갈비</th><td class="w">300 g</td><td>14,000<em>원</em></td></tr>
-<tr><th scope="row">소금숯불닭갈비<span class="menu-tag">인기 1위</span></th><td class="w">300 g</td><td>14,000<em>원</em></td></tr>
-<tr><th scope="row">간장숯불닭갈비</th><td class="w">300 g</td><td>14,000<em>원</em></td></tr>
-<tr><th scope="row">소금숯불닭목살</th><td class="w">200 g</td><td>14,000<em>원</em></td></tr>
-</tbody>
-</table>
-<table class="menu-group">
-<caption data-sub="SIDES &amp; FINISHERS">사이드 · 마무리</caption>
-<thead>
-<tr><th scope="col">메뉴</th><th scope="col">중량</th><th scope="col">가격</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">청춘불닭발</th><td class="w">400 g</td><td>16,000<em>원</em></td></tr>
-<tr><th scope="row">열무김치말이국수</th><td class="w">—</td><td>6,000<em>원</em></td></tr>
-<tr><th scope="row">가락국수</th><td class="w">—</td><td>6,000<em>원</em></td></tr>
-<tr><th scope="row">주먹밥</th><td class="w">날치알·김가루·단무지</td><td>5,000<em>원</em></td></tr>
-<tr><th scope="row">퐁듀치즈</th><td class="w">고소한 치즈 퐁듀</td><td>5,000<em>원</em></td></tr>
-<tr><th scope="row">된장찌개</th><td class="w">—</td><td>5,000<em>원</em></td></tr>
-<tr><th scope="row">누룽지</th><td class="w">뚝배기 누룽지탕</td><td>4,000<em>원</em></td></tr>
-</tbody>
-</table>
-<table class="menu-group">
-<caption data-sub="DRINKS &amp; BEVERAGES">주류 · 음료</caption>
-<thead>
-<tr><th scope="col">메뉴</th><th scope="col">구분</th><th scope="col">가격</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">일품진로 25도</th><td class="w">—</td><td>25,000<em>원</em></td></tr>
-<tr><th scope="row">소주</th><td class="w">—</td><td>5,000<em>원</em></td></tr>
-<tr><th scope="row">맥주</th><td class="w">병</td><td>5,000<em>원</em></td></tr>
-<tr><th scope="row">생맥주</th><td class="w">300 cc</td><td>3,000<em>원</em></td></tr>
-<tr><th scope="row">생맥주</th><td class="w">500 cc</td><td>4,500<em>원</em></td></tr>
-<tr><th scope="row">청하</th><td class="w">—</td><td>6,000<em>원</em></td></tr>
-<tr><th scope="row">장수막걸리</th><td class="w">—</td><td>4,000<em>원</em></td></tr>
-<tr><th scope="row">음료</th><td class="w">—</td><td>2,000<em>원</em></td></tr>
-</tbody>
-</table>
-<div class="menu-note">
-<b>주문 전에 알아 두시면 좋은 것</b>
-<ul>
-<li>닭갈비는 <b>테이블 합계 2인분부터</b> 주문됩니다. 맛은 1인분씩 각각 고를 수 있습니다.</li>
-<li>1인분 300g은 <b>뼈를 뺀 순살</b> 무게입니다. 닭목살은 200g입니다.</li>
-<li><b>볶음밥은 없습니다.</b> 마무리는 주먹밥·국수·누룽지로 하세요.</li>
-<li>어묵탕과 계란찜은 <b>기본 상차림에 함께</b> 나옵니다.</li>
-</ul>
-</div>
-<div class="pair">
-<figure>
-<img alt="붉은 양념에 재운 양념숯불닭갈비 300g이 새송이버섯·꽈리고추와 함께 검은 트레이에 담겨 나온 모습" decoding="async" height="750" loading="lazy" src="images/marinated-raw.jpg?v=20261214" width="1000"/>
-<figcaption>양념숯불닭갈비 300g — 새송이버섯·꽈리고추 곁들임</figcaption>
-</figure>
-<figure>
-<img alt="소금숯불닭목살 200g이 새송이버섯과 꽈리고추를 곁들여 검은 트레이에 담겨 나온 모습" decoding="async" height="750" loading="lazy" src="images/salt-moksal.jpg?v=20261214" width="1000"/>
-<figcaption>소금숯불닭목살 200g — 새송이버섯·꽈리고추 곁들임</figcaption>
-</figure>
-</div>
-</div>
-<aside class="menu-side">
-<figure>
-<img alt="청춘숯불닭갈비 매장에 게시된 메뉴판. 메인 메뉴, 사이드 메뉴, 주류 및 음료 가격이 적혀 있다." decoding="async" height="1050" loading="lazy" src="images/menu-board.jpg?v=20261214" width="1400"/>
-<figcaption>매장에 게시된 메뉴판 (2026년 6월 촬영)</figcaption>
-</figure>
-<div class="pick">
-<h4>처음 오셨다면</h4>
-<p>
-<strong>소금 1인분 + 양념 1인분</strong>에 주먹밥과 열무김치말이국수를 곁들이는 조합이 좋습니다.
-            주문 데이터 1·2위인 두 맛으로 담백하게 시작해 양념으로 마무리하는 순서입니다. <span style="color:var(--muted);font-size:13px">(2인 기준 약 39,000원)</span>
-</p>
-</div>
-</aside>
-</div>
-</div>
+<p class="lead">참숯 화로에 올려 먹는 메뉴만 정리했습니다. 닭갈비는 1인분 300g(뼈를 뺀 순살) 기준이고, 테이블 합계 2인분부터 주문합니다.</p>
+</div><div class="menu-board"><div class="menu-chapter"><div class="menu-chapter-head"><p class="no">01</p><h3>참숯 위에서</h3><p class="sub">MAIN · 300 g BONELESS</p></div><div class="menu-cards"><article class="menu-card"><figure class="menu-card-fig"><img alt="붉은 양념에 재운 양념숯불닭갈비 300g이 새송이버섯·꽈리고추와 함께 검은 접시에 담겨 나온 모습" decoding="async" height="750" loading="lazy" src="images/marinated-raw.jpg" width="1000"/><figcaption><span>FIG. 05</span><span>300 g · 순살</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>양념숯불닭갈비</h4><span class="menu-tag">대표</span></div><p class="menu-card-desc">직접 만든 양념에 재운 순살 닭갈비. 400도 화덕에서 한 번 초벌해 나와 참숯 불향에 매콤한 감칠맛이 살아 있습니다.</p><p class="menu-card-price">14,000<span>원</span></p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="소금으로 간한 소금숯불닭갈비 300g이 새송이버섯·꽈리고추와 함께 검은 접시에 담겨 나온 모습" decoding="async" height="750" loading="lazy" src="images/menu-salt.jpg" width="1000"/><figcaption><span>FIG. 06</span><span>300 g · 순살</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>소금숯불닭갈비</h4><span class="menu-tag">인기 1위</span></div><p class="menu-card-desc">숯불향 가득, 첫 주문으로 가장 많이 나가는 담백한 닭갈비. 소금으로만 간해 고기 결의 쫄깃함을 그대로 봅니다.</p><p class="menu-card-price">14,000<span>원</span></p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="간장 양념이 윤기 있게 밴 간장숯불닭갈비 300g이 검은 접시에 담겨 나온 모습" decoding="async" height="750" loading="lazy" src="images/menu-soy.jpg" width="1000"/><figcaption><span>FIG. 07</span><span>300 g · 순살</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>간장숯불닭갈비</h4></div><p class="menu-card-desc">자극은 낮추고 풍미는 살린 간장 숯불닭갈비. 달지 않게 간해 가족 외식 자리에 좋습니다.</p><p class="menu-card-price">14,000<span>원</span></p></div></article><article class="menu-card"><div class="menu-plate"><p class="mono">NECK MEAT · 소금</p><p class="plate-name">소금숯불닭목살</p><p class="note">200 g · 참숯 화로에 구워 담백하게</p></div><div class="menu-card-body"><p class="menu-card-desc">엄선한 닭목살을 수제 양념으로 간해 참숯에 굽습니다. 담백하고 쫀득한 식감, 200g.</p><p class="menu-card-price">14,000<span>원</span></p></div></article></div></div><div class="menu-chapter"><div class="menu-chapter-head"><p class="no">02</p><h3>사이드와 마무리</h3><p class="sub">SIDES &amp; FINISHERS</p></div><div class="menu-cards"><article class="menu-card"><figure class="menu-card-fig"><img alt="매콤한 양념을 입혀 구운 청춘불닭발 400g이 무절임·꽈리고추와 함께 검은 접시에 담겨 나온 모습" decoding="async" height="750" loading="lazy" src="images/menu-dakbal.jpg" width="1000"/><figcaption><span>FIG. 08</span><span>400 g</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>청춘불닭발</h4><span class="menu-tag">BEST</span></div><p class="menu-card-desc">쫀득한 닭발과 매콤한 국물의 조화. 숯불 고기 사이에 곁들이는 화끈한 한 접시, 400g.</p><p class="menu-card-price">16,000<span>원</span></p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="열무김치 육수에 말아 낸 열무김치말이국수 한 그릇" decoding="async" height="750" loading="lazy" src="images/makguksu.jpg" width="1000"/><figcaption><span>FIG. 09</span><span>1인분</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>열무김치말이국수</h4></div><p class="menu-card-desc">직접 담근 열무김치로 완성한 시원한 국수. 매콤한 고기 뒤 입맛을 깔끔하게 정리해 줍니다.</p><p class="menu-card-price">6,000<span>원</span></p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="검은 그릇에 담겨 나온 가락국수. 육수에 대파를 송송 썰어 올리고 김가루와 통깨를 뿌린 모습" decoding="async" height="750" loading="lazy" src="images/garakguksu.jpg" width="1000"/><figcaption><span>FIG. 10</span><span>1인분</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>가락국수</h4></div><p class="menu-card-desc">따뜻한 국물에 담은 추억의 맛. 대파와 김가루를 올려 닭갈비 뒤 편안한 마무리로 나갑니다.</p><p class="menu-card-price">6,000<span>원</span></p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="날치알과 김가루가 올라간 주먹밥 재료가 흰 그릇에 담겨 나온 모습" decoding="async" height="750" loading="lazy" src="images/jumeokbap.jpg" width="1000"/><figcaption><span>FIG. 11</span><span>1인분</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>주먹밥</h4></div><p class="menu-card-desc">날치알·김가루·단무지를 비닐장갑 끼고 직접 비벼 동글동글. 매콤함을 잡아 주는 든든한 사이드.</p><p class="menu-card-price">5,000<span>원</span></p></div></article></div><div class="menu-list"><div class="menu-row"><span class="no">S-05</span><div><h4>퐁듀치즈<span class="w">1접시</span></h4><p class="desc">매콤한 숯불닭갈비를 고소한 치즈 퐁듀에 찍어 먹습니다. 네이버 예약 후 방문하면 서비스로도 나갑니다.</p></div><p class="price">5,000<span>원</span></p></div><div class="menu-row"><span class="no">S-06</span><div><h4>된장찌개<span class="w">1인분</span></h4><p class="desc">보글보글 끓는 구수한 된장찌개. 고기 뒤 입맛을 편하게 잡아 주는 따뜻한 한 술.</p></div><p class="price">5,000<span>원</span></p></div><div class="menu-row"><span class="no">S-07</span><div><h4>누룽지<span class="w">뚝배기</span></h4><p class="desc">뚝배기에 끓여 낸 누룽지탕. 숯불 고기 뒤 마지막 후식으로 구수하게.</p></div><p class="price">4,000<span>원</span></p></div></div></div></div><div class="menu-note"><b>주문 전에 알아 두시면 좋은 것</b><ul><li>닭갈비는 <b>테이블 합계 2인분부터</b> 주문됩니다. 맛은 1인분씩 각각 고를 수 있습니다.</li><li>1인분 300g은 <b>뼈를 뺀 순살</b> 무게입니다. 닭목살은 200g입니다.</li><li><b>볶음밥은 없습니다.</b> 마무리는 주먹밥·국수·누룽지로 하세요.</li><li>어묵탕과 계란찜은 <b>기본 상차림에 함께</b> 나옵니다.</li><li>주류·음료는 메뉴에 싣지 않았습니다. <b>매장에서 안내드립니다.</b></li></ul></div><div class="menu-pick"><h4>처음 오셨다면</h4><p><strong>소금 1인분 + 양념 1인분</strong>에 주먹밥과 열무김치말이국수를 곁들이는 조합이 좋습니다. 담백하게 시작해 매콤하게 마무리하는 순서입니다.<span class="note">2인 기준 약 39,000원</span></p></div></div>
 </section><section class="section section--coal" id="about">
 <div class="wrap">
 <div class="section-head">
@@ -1175,21 +1235,18 @@ a.rc-link:hover{color:var(--acc)}
 </div>
 <div class="finish">
 <article>
-<img alt="날치알과 김가루가 올라간 주먹밥 재료가 흰 그릇에 담겨 나온 모습" decoding="async" height="750" loading="lazy" src="images/jumeokbap.jpg?v=20261214" width="1000"/>
 <div class="body">
 <h3>주먹밥 <em>5,000원</em></h3>
 <p>날치알·김가루·단무지를 비닐장갑 끼고 직접 비벼 동글동글. 숯불 향이 남은 고기와 함께 먹으면 좋습니다.</p>
 </div>
 </article>
 <article>
-<img alt="열무김치와 살얼음 육수가 어우러진 열무김치말이국수 한 그릇" decoding="async" height="750" loading="lazy" src="images/makguksu.jpg?v=20261214" width="1000"/>
 <div class="body">
 <h3>열무김치말이국수 <em>6,000원</em></h3>
 <p>매콤한 고기 뒤에 시원하게 넘어가는 한 그릇. 가락국수 6,000원도 있습니다.</p>
 </div>
 </article>
 <article>
-<img alt="검은 그릇에 담겨 나온 가락국수. 육수에 대파를 송송 썰어 올리고 김가루와 통깨를 뿌린 모습" decoding="async" height="750" loading="lazy" src="images/garakguksu.jpg?v=20261214" width="1000"/>
 <div class="body">
 <h3>가락국수 <em>6,000원</em></h3>
 <p>대파·김가루를 올려 낸 가락국수. 매콤한 고기 뒤에 깔끔하게 넘어가는 한 그릇입니다.</p>

@@ -51,9 +51,9 @@ document.addEventListener('click',function(e){
 });
 </script>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0a08'/%3E%3Cpath d='M32 12c6 7 2 12 0 16-3-4-7-9 0-16z' fill='%23e4572e'/%3E%3Cpath d='M20 30h24l-4 22H24z' fill='%23f6eedf'/%3E%3C/svg%3E" rel="icon"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+KR:wght@300;400;500&amp;display=swap">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+KR:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
 <style>/* ────────────────────────────────────────────────
    청춘숯불닭갈비 평택송탄본점 — 공식 홈페이지
    2026-12-18 리디자인 · Doma Hongdae editorial style
@@ -288,38 +288,62 @@ main{display:block}
 .process p{margin-top:8px;font-size:13.5px;line-height:1.75;color:var(--mut)}
 
 /* ── 메뉴 ──────────────────────────────────── */
-.menu-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(40px,5vw,64px)}
-.menu-col{min-width:0}
-.menu-col table{width:100%;border-collapse:collapse}
-.menu-group+.menu-group{margin-top:clamp(34px,4vw,52px)}
-.menu-col caption{caption-side:top;text-align:left;font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);font-weight:400;color:var(--fg);letter-spacing:-.01em;padding:0 0 12px;border-bottom:1px solid var(--fg)}
-.menu-col caption::after{content:attr(data-sub);float:right;padding-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:400;line-height:1.3}
-.menu-col thead th{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:left;padding:12px 0 8px;border-bottom:1px solid var(--rule-soft)}
-.menu-col thead th:nth-child(2){text-align:center}
-.menu-col thead th:last-child{text-align:right}
-.menu-col tbody th{text-align:left;font-family:var(--serif);font-weight:500;font-size:clamp(18px,1.7vw,22px);line-height:1.3;color:var(--fg);letter-spacing:0;padding:14px 0;border-bottom:1px dotted var(--rule);vertical-align:baseline}
-.menu-col tbody td{padding:14px 0;border-bottom:1px dotted var(--rule);font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);color:var(--fg);text-align:right;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;vertical-align:baseline}
-.menu-col tbody td.w{text-align:center;font-family:var(--mono);font-size:11px;color:var(--mut);width:92px;letter-spacing:.02em;white-space:normal}
-.menu-col tbody td em{font-style:normal;font-family:var(--sans);font-size:11.5px;color:var(--mut);margin-left:2px}
-.menu-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.08em;color:#fff;background:var(--acc);padding:3px 7px;margin-left:8px;vertical-align:3px;line-height:1.1}
+.menu-board{display:grid;gap:clamp(50px,6.5vw,88px);margin-top:clamp(40px,5vw,64px)}
+.menu-chapter{min-width:0}
+.menu-chapter-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:12px;border-bottom:1px solid var(--fg)}
+.menu-chapter-head .no{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--acc)}
+.menu-chapter-head h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:400;line-height:1.15;letter-spacing:-.01em;color:var(--fg)}
+.menu-chapter-head .sub{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);line-height:1.4}
+.menu-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.4vw,48px);margin-top:clamp(24px,3vw,38px)}
+.menu-card{display:flex;flex-direction:column;min-width:0}
+.menu-card-fig{margin:0;min-width:0}
+.menu-card-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--card-2)}
+.menu-card-fig figcaption{display:flex;justify-content:space-between;gap:14px;padding-top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);line-height:1.4}
+.menu-card-fig figcaption span:last-child{text-transform:none;letter-spacing:.08em;white-space:nowrap}
+.menu-card-body{display:flex;flex-direction:column;flex:1 1 auto;margin-top:14px;padding-top:15px;border-top:1px solid var(--fg)}
+.menu-card-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.menu-card-name h4{font-family:var(--serif);font-size:clamp(21px,2vw,27px);font-weight:400;line-height:1.2;color:var(--fg);letter-spacing:-.005em}
+.menu-card-name .kana{font-family:var(--sans);font-size:11.5px;letter-spacing:.01em;color:var(--mut)}
+.menu-card-desc{margin-top:10px;font-size:14px;line-height:1.8;color:var(--mut)}
+.menu-card-price{margin-top:auto;padding-top:16px;font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);color:var(--fg);font-variant-numeric:lining-nums tabular-nums}
+.menu-card-price span{margin-left:3px;font-family:var(--sans);font-size:11.5px;color:var(--mut)}
+.menu-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.08em;color:#fff;background:var(--acc);padding:3px 7px;line-height:1.1}
+.menu-plate{display:flex;flex-direction:column;justify-content:space-between;gap:18px;aspect-ratio:4/3;padding:clamp(20px,2.4vw,32px);background-color:var(--coal);background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.055) 0 1px,rgba(255,255,255,0) 1px 13px);color:#fff}
+.menu-plate .mono{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a8a29a}
+.menu-plate .mono::before{content:"";display:inline-block;width:18px;height:1px;background:#c5323d;vertical-align:middle;margin-right:9px}
+.menu-plate .plate-name{font-family:var(--serif);font-size:clamp(26px,2.9vw,40px);line-height:1.16;letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.menu-plate .note{font-size:12.5px;line-height:1.7;color:#c9c5bf}
+.menu-list{margin-top:clamp(24px,3vw,38px);border-top:1px solid var(--fg)}
+.menu-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 20px;align-items:start;padding:17px 0;border-bottom:1px dotted var(--rule)}
+.menu-row .no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--acc);padding-top:6px}
+.menu-row h4{font-family:var(--serif);font-size:clamp(18px,1.7vw,22px);font-weight:400;line-height:1.3;color:var(--fg)}
+.menu-row h4 .kana{margin-left:8px;font-family:var(--sans);font-size:11.5px;color:var(--mut)}
+.menu-row h4 .w{margin-left:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);vertical-align:2px}
+.menu-row .desc{margin-top:6px;font-size:13.5px;line-height:1.75;color:var(--mut);max-width:62ch}
+.menu-row .price{font-family:var(--serif);font-size:clamp(17px,1.6vw,20px);white-space:nowrap;color:var(--fg);font-variant-numeric:lining-nums tabular-nums;padding-top:1px}
+.menu-row .price span{margin-left:2px;font-family:var(--sans);font-size:11px;color:var(--mut)}
 .menu-note{margin-top:28px;padding:20px 0 0;border:0;border-top:1px solid var(--fg);background:none;font-size:13.5px;line-height:1.8;color:var(--fg-2)}
 .menu-note>b{display:block;font-family:var(--serif);font-size:19px;font-weight:500;color:var(--fg);margin-bottom:8px}
 .menu-note ul{display:grid;gap:5px}
 .menu-note li{padding-left:14px;position:relative}
 .menu-note li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:1px;background:var(--acc)}
 .menu-note li b{display:inline;font-family:var(--sans);font-size:inherit;font-weight:600;color:var(--fg)}
-.menu-side{position:sticky;top:104px;display:grid;gap:22px}
-.menu-side figure{margin:0;background:none}
-.menu-side figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.menu-side figcaption{padding:10px 0 0;font-size:11px;color:var(--mut);line-height:1.5;font-family:var(--mono);letter-spacing:.02em}
-.pick{padding:22px;background:var(--card-2)}
-.pick h4{font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
-.pick p{margin-top:10px;font-size:13.5px;line-height:1.8;color:var(--fg-2)}
-.pick strong{color:var(--fg);font-weight:600}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.pair figure{margin:0;background:none}
-.pair img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.pair figcaption{padding:8px 0 0;font-size:11px;color:var(--mut);line-height:1.5}
+.menu-pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px clamp(18px,3vw,40px);align-items:baseline;margin-top:clamp(34px,4vw,52px);padding:clamp(22px,3vw,30px);background:var(--card-2)}
+.menu-pick h4{font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);font-weight:400;color:var(--fg);white-space:nowrap}
+.menu-pick p{font-size:14px;line-height:1.8;color:var(--fg-2)}
+.menu-pick .note{display:block;margin-top:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--mut)}
+.menu-pick strong{color:var(--fg);font-weight:600}
+@media (max-width:900px){
+  .menu-cards{grid-template-columns:1fr}
+  .menu-plate{aspect-ratio:16/9}
+}
+@media (max-width:640px){
+  .menu-chapter-head .sub{margin-left:0;flex-basis:100%;padding-top:2px}
+  .menu-row{grid-template-columns:auto minmax(0,1fr)}
+  .menu-row .price{grid-column:1/-1;text-align:right;padding-top:8px}
+  .menu-pick{grid-template-columns:1fr}
+  .menu-pick h4{white-space:normal}
+}
 
 /* ── 첫 방문 주문 가이드 ────────────────────── */
 .gsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
@@ -522,8 +546,6 @@ a.rc-link:hover{color:var(--acc)}
   .gsteps{grid-template-columns:1fr 1fr}
   .gstep,.gstep:nth-child(4),.gstep:nth-child(5){grid-column:span 1}
   .gstep:nth-child(5){grid-column:span 2}
-  .menu-layout{grid-template-columns:1fr}
-  .menu-side{position:static;grid-template-columns:1fr 1fr;align-items:start}
   .services{grid-template-columns:1fr 1fr}
   .service:nth-child(3){padding-left:0;border-left:0}
   .service:nth-child(n+3){border-top:1px solid var(--rule-soft)}
@@ -554,12 +576,9 @@ a.rc-link:hover{color:var(--acc)}
   .facts dd{text-align:left;border-bottom:1px solid var(--rule-soft);padding-top:2px;padding-bottom:12px}
   .facts dl>*:nth-last-child(-n+2){border-bottom:1px solid var(--rule-soft)}
   .facts dl>*:last-child{border-bottom:0}
-  .menu-col caption::after{display:none}
   .rating-grid{grid-template-columns:1fr}
   .rating-card{min-height:0}
   .rc-score{padding-top:14px}
-  .menu-side{grid-template-columns:1fr}
-  .pair{grid-template-columns:1fr}
   .map-buttons{grid-template-columns:1fr}
 }
 @media (max-width:600px){
@@ -582,15 +601,18 @@ a.rc-link:hover{color:var(--acc)}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .editorial-figure:hover img{transform:none}
 }</style>
-
 <!-- 構造化データ：店舗（日本語） -->
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Restaurant",
   "@id": "https://chungchunbbq.github.io/ja/#restaurant",
   "name": "チョンチュン炭火タッカルビ（청춘숯불닭갈비 평택송탄본점）",
-  "alternateName": ["チョンチュン炭火タッカルビ", "青春炭火タッカルビ", "청춘숯불닭갈비", "Cheongchun Charcoal Dakgalbi"],
+  "alternateName": [
+    "チョンチュン炭火タッカルビ",
+    "青春炭火タッカルビ",
+    "청춘숯불닭갈비",
+    "Cheongchun Charcoal Dakgalbi"
+  ],
   "description": "平沢市芝山洞、松炭市場（松北市場）の路地にある炭火タッカルビ専門店。松炭駅1番出口から徒歩11〜12分、烏山空軍基地に隣接する市場の一角にある。鶏肉は厨房の400℃の窯で下焼きし、卓上の炭火の火鉢と網で客自身が仕上げる。鉄板で炒めるタッカルビではない。骨なし肉300gを1人前とし、注文は1卓2人前から。塩・醤油・ヤンニョムの味を1人前ずつ選べる。練り物スープと茶碗蒸しが基本のセッティングに付く。コルク代は1卓1本まで無料。日曜定休。",
   "url": "https://chungchunbbq.github.io/ja/",
   "inLanguage": "ja",
@@ -598,13 +620,16 @@ a.rc-link:hover{color:var(--acc)}
     "https://chungchunbbq.github.io/images/hero-table.jpg",
     "https://chungchunbbq.github.io/images/table-setting.jpg",
     "https://chungchunbbq.github.io/images/grill-dakgalbi.jpg",
-    "https://chungchunbbq.github.io/images/menu-board.jpg",
     "https://chungchunbbq.github.io/images/exterior.jpg"
   ],
   "logo": "https://chungchunbbq.github.io/images/logo.jpg",
   "telephone": "+82-31-662-8553",
   "priceRange": "1人前 ₩14,000〜（₩₩）",
-  "servesCuisine": ["韓国焼肉", "炭火タッカルビ", "韓国料理"],
+  "servesCuisine": [
+    "韓国焼肉",
+    "炭火タッカルビ",
+    "韓国料理"
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "1F, 6 Tanhyeon-ro 336beon-gil",
@@ -613,7 +638,11 @@ a.rc-link:hover{color:var(--acc)}
     "postalCode": "17757",
     "addressCountry": "KR"
   },
-  "geo": {"@type": "GeoCoordinates", "latitude": 37.08172, "longitude": 127.05669},
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 37.08172,
+    "longitude": 127.05669
+  },
   "hasMap": "https://www.google.com/maps/search/?api=1&query=37.08172,127.05669",
   "sameAs": [
     "https://chungchunbbq.github.io/",
@@ -626,7 +655,14 @@ a.rc-link:hover{color:var(--acc)}
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
       "opens": "16:00",
       "closes": "23:00"
     }
@@ -636,13 +672,41 @@ a.rc-link:hover{color:var(--acc)}
   "currenciesAccepted": "KRW",
   "publicAccess": true,
   "amenityFeature": [
-    {"@type": "LocationFeatureSpecification", "name": "予約（ネイバー予約、2〜12名）", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "団体席（4〜12名）", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "子ども用椅子", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "駐車場（18時以降は店の前）", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "コルク代無料（1卓1本）", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "ペット同伴", "value": false}
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "予約（ネイバー予約、2〜12名）",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "団体席（4〜12名）",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "子ども用椅子",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Wi-Fi",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "駐車場（18時以降は店の前）",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "コルク代無料（1卓1本）",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "ペット同伴",
+      "value": false
+    }
   ],
   "hasMenu": {
     "@type": "Menu",
@@ -653,43 +717,126 @@ a.rc-link:hover{color:var(--acc)}
         "@type": "MenuSection",
         "name": "メイン（1人前300g・骨なし）",
         "hasMenuItem": [
-          {"@type": "MenuItem", "name": "ヤンニョム炭火タッカルビ", "description": "骨なし300g、甘辛い自家製ヤンニョム", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "塩炭火タッカルビ", "description": "骨なし300g、炭の香りをそのまま楽しむ塩焼き", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "醤油炭火タッカルビ", "description": "骨なし300g、辛くない醤油だれ", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "塩焼き鶏せせり（タンモクサル）", "description": "200g、淡白で歯ごたえのある鶏せせり", "offers": {"@type": "Offer", "price": "14000", "priceCurrency": "KRW"}}
+          {
+            "@type": "MenuItem",
+            "name": "ヤンニョム炭火タッカルビ",
+            "description": "骨なし300g、甘辛い自家製ヤンニョム",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "塩炭火タッカルビ",
+            "description": "骨なし300g、炭の香りをそのまま楽しむ塩焼き",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "醤油炭火タッカルビ",
+            "description": "骨なし300g、辛くない醤油だれ",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "塩焼き鶏せせり（タンモクサル）",
+            "description": "200g、淡白で歯ごたえのある鶏せせり",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          }
         ]
       },
       {
         "@type": "MenuSection",
         "name": "サイド・麺類",
         "hasMenuItem": [
-          {"@type": "MenuItem", "name": "青春プルダッカルビ（鶏足の辛い煮込み）", "description": "400g、激辛", "offers": {"@type": "Offer", "price": "16000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "ヨルムキムチ冷麺スープ", "description": "大根の若葉キムチと冷たいスープの細麺", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "カラククス", "description": "温かい煮干しスープの細麺", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "チュモクパプ（おにぎり）", "description": "ご飯・とびこ・韓国のり・たくあんを混ぜて握る", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "チーズフォンデュ", "description": "焼いた鶏肉をつけるチーズ", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "テンジャンチゲ（韓国味噌チゲ）", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "ヌルンジ（おこげスープ）", "description": "土鍋のおこげ湯", "offers": {"@type": "Offer", "price": "4000", "priceCurrency": "KRW"}}
-        ]
-      },
-      {
-        "@type": "MenuSection",
-        "name": "酒・飲み物",
-        "hasMenuItem": [
-          {"@type": "MenuItem", "name": "一品真露 25度", "description": "ボトル", "offers": {"@type": "Offer", "price": "25000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "ソジュ（焼酎）", "description": "ボトル", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "ビール", "description": "瓶", "offers": {"@type": "Offer", "price": "5000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "生ビール 300ml", "offers": {"@type": "Offer", "price": "3000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "生ビール 500ml", "offers": {"@type": "Offer", "price": "4500", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "チョンハ", "description": "微発泡の米酒", "offers": {"@type": "Offer", "price": "6000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "チャンスマッコリ", "description": "にごり米酒", "offers": {"@type": "Offer", "price": "4000", "priceCurrency": "KRW"}},
-          {"@type": "MenuItem", "name": "ソフトドリンク", "offers": {"@type": "Offer", "price": "2000", "priceCurrency": "KRW"}}
+          {
+            "@type": "MenuItem",
+            "name": "青春プルダッカルビ（鶏足の辛い煮込み）",
+            "description": "400g、激辛",
+            "offers": {
+              "@type": "Offer",
+              "price": "16000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "ヨルムキムチ冷麺スープ",
+            "description": "大根の若葉キムチと冷たいスープの細麺",
+            "offers": {
+              "@type": "Offer",
+              "price": "6000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "カラククス",
+            "description": "温かい煮干しスープの細麺",
+            "offers": {
+              "@type": "Offer",
+              "price": "6000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "チュモクパプ（おにぎり）",
+            "description": "ご飯・とびこ・韓国のり・たくあんを混ぜて握る",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "チーズフォンデュ",
+            "description": "焼いた鶏肉をつけるチーズ",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "テンジャンチゲ（韓国味噌チゲ）",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "ヌルンジ（おこげスープ）",
+            "description": "土鍋のおこげ湯",
+            "offers": {
+              "@type": "Offer",
+              "price": "4000",
+              "priceCurrency": "KRW"
+            }
+          }
         ]
       }
     ]
   }
-}
-</script>
+}</script>
 <!-- 構造化データ：よくある質問（本文のFAQと同じ内容） -->
 <script type="application/ld+json">
 {
@@ -773,10 +920,6 @@ a.rc-link:hover{color:var(--acc)}
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="site-head">
 <div class="wrap">
-
-
-
-
 <a class="brand" href="#top">
 <img alt="チョンチュン炭火タッカルビ — ホーム" class="brand-logo" decoding="async" height="234" src="../images/logo.png" width="1200"/>
 </a><nav aria-label="メインメニュー" class="nav">
@@ -798,27 +941,16 @@ a.rc-link:hover{color:var(--acc)}
 </header>
 <main id="main">
 <!-- ══ ヒーロー ════════════════════════════════ -->
-
 <!-- ══ ひと目で ════════════════════════════════ -->
-
 <!-- ══ こだわり ════════════════════════════════ -->
-
 <!-- ══ メニュー ════════════════════════════════ -->
-
 <!-- ══ はじめての方へ：注文ガイド ════════════════ -->
-
 <!-- ══ セッティング ════════════════════════════ -->
-
 <!-- ══ 締め ════════════════════════════════════ -->
-
 <!-- ══ アクセス ════════════════════════════════ -->
-
 <!-- ══ 予約バンド ══════════════════════════════ -->
-
 <!-- ══ FAQ ═════════════════════════════════════ -->
-
 <section class="hero" id="top">
-
 <div class="wrap hero-inner">
 <div class="hero-copy">
 <p class="eyebrow">平沢・松炭 · 炭火タッカルビ</p>
@@ -844,7 +976,6 @@ a.rc-link:hover{color:var(--acc)}
 <a class="btn btn--ghost" href="#menu">メニューを見る</a>
 </div>
 <div class="hero-stats"><a class="stat" href="#reviews"><span>GOOGLE RATING</span><b>4.6 <span class="star">★</span></b><small>Naver 4.93 · Kakao 4.8</small></a><a class="stat" href="#about"><span>GRILL</span><b>炭火焼き</b><small>各テーブルの網で</small></a><a class="stat" href="#about"><span>SEAR</span><b>400°C窯</b><small>窯で焼いてから卓上で</small></a><a class="stat" href="#visit"><span>STATION</span><b>徒歩12分</b><small>松炭駅1番出口から徒歩11〜12分</small></a></div></div>
-
 <figure class="editorial-figure hero-fig"><img alt="炭火の火鉢の上で網に載せて焼くタッカルビと副菜が並ぶテーブル" decoding="async" fetchpriority="high" height="788" src="../images/hero-table.jpg?v=20261214" width="1400"/><figcaption><span>FIG. 01</span><span>CHARCOAL · 炭火焼き</span></figcaption></figure></div>
 <div class="hero-bar"><div class="wrap"><ul class="hero-bar-list">
 <li><span>営業時間</span><b>月〜土 16:00–23:00<small>日曜定休</small></b></li>
@@ -896,97 +1027,11 @@ a.rc-link:hover{color:var(--acc)}
 </div>
 </div>
 </section><section class="section" id="menu">
-<div class="wrap">
-<div class="section-head">
+<div class="wrap"><div class="section-head">
 <p class="kicker">メニューと価格</p>
-<h2>メニューはすべて、日本語で</h2>
-<p class="lead">
-        店内のメニュー板と同じ内容です。価格は韓国ウォン（KRW）。タッカルビは1人前300g（骨なし）です。
-      </p>
-</div>
-<div class="menu-layout">
-<div class="menu-col">
-<table class="menu-group">
-<caption data-sub="MAIN · 300 g 骨なし">メイン</caption>
-<thead>
-<tr><th scope="col">メニュー</th><th scope="col">量</th><th scope="col">価格</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">ヤンニョム炭火タッカルビ<br/><span style="font-weight:400;color:var(--muted);font-size:13px">양념숯불닭갈비</span></th><td class="w">300 g</td><td>₩14,000</td></tr>
-<tr><th scope="row">塩炭火タッカルビ<span class="menu-tag">一番人気</span><br/><span style="font-weight:400;color:var(--muted);font-size:13px">소금숯불닭갈비</span></th><td class="w">300 g</td><td>₩14,000</td></tr>
-<tr><th scope="row">醤油炭火タッカルビ<br/><span style="font-weight:400;color:var(--muted);font-size:13px">간장숯불닭갈비</span></th><td class="w">300 g</td><td>₩14,000</td></tr>
-<tr><th scope="row">塩焼き鶏せせり<br/><span style="font-weight:400;color:var(--muted);font-size:13px">소금숯불닭목살</span></th><td class="w">200 g</td><td>₩14,000</td></tr>
-</tbody>
-</table>
-<table class="menu-group">
-<caption data-sub="SIDE・締め">サイド・麺類</caption>
-<thead>
-<tr><th scope="col">メニュー</th><th scope="col">内容</th><th scope="col">価格</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">青春プルダッカルビ（鶏足）<br/><span style="font-weight:400;color:var(--muted);font-size:13px">청춘불닭발</span></th><td class="w">400 g・激辛</td><td>₩16,000</td></tr>
-<tr><th scope="row">ヨルムキムチ冷麺スープ<br/><span style="font-weight:400;color:var(--muted);font-size:13px">열무김치말이국수</span></th><td class="w">冷たい</td><td>₩6,000</td></tr>
-<tr><th scope="row">カラククス<br/><span style="font-weight:400;color:var(--muted);font-size:13px">가락국수</span></th><td class="w">温かい</td><td>₩6,000</td></tr>
-<tr><th scope="row">チュモクパプ（おにぎり）<br/><span style="font-weight:400;color:var(--muted);font-size:13px">주먹밥</span></th><td class="w">混ぜて握る</td><td>₩5,000</td></tr>
-<tr><th scope="row">チーズフォンデュ<br/><span style="font-weight:400;color:var(--muted);font-size:13px">퐁듀치즈</span></th><td class="w">つけ用</td><td>₩5,000</td></tr>
-<tr><th scope="row">テンジャンチゲ<br/><span style="font-weight:400;color:var(--muted);font-size:13px">된장찌개</span></th><td class="w">—</td><td>₩5,000</td></tr>
-<tr><th scope="row">ヌルンジ（おこげスープ）<br/><span style="font-weight:400;color:var(--muted);font-size:13px">누룽지</span></th><td class="w">土鍋</td><td>₩4,000</td></tr>
-</tbody>
-</table>
-<table class="menu-group">
-<caption data-sub="DRINK・お酒・飲み物">酒・飲み物</caption>
-<thead>
-<tr><th scope="col">メニュー</th><th scope="col">区分</th><th scope="col">価格</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">一品真露 25度<br/><span style="font-weight:400;color:var(--muted);font-size:13px">일품진로</span></th><td class="w">ボトル</td><td>₩25,000</td></tr>
-<tr><th scope="row">ソジュ（焼酎）<br/><span style="font-weight:400;color:var(--muted);font-size:13px">소주</span></th><td class="w">ボトル</td><td>₩5,000</td></tr>
-<tr><th scope="row">ビール<br/><span style="font-weight:400;color:var(--muted);font-size:13px">맥주</span></th><td class="w">瓶</td><td>₩5,000</td></tr>
-<tr><th scope="row">生ビール<br/><span style="font-weight:400;color:var(--muted);font-size:13px">생맥주</span></th><td class="w">300 ml</td><td>₩3,000</td></tr>
-<tr><th scope="row">生ビール<br/><span style="font-weight:400;color:var(--muted);font-size:13px">생맥주</span></th><td class="w">500 ml</td><td>₩4,500</td></tr>
-<tr><th scope="row">チョンハ<br/><span style="font-weight:400;color:var(--muted);font-size:13px">청하</span></th><td class="w">微発泡の米酒</td><td>₩6,000</td></tr>
-<tr><th scope="row">チャンスマッコリ<br/><span style="font-weight:400;color:var(--muted);font-size:13px">장수막걸리</span></th><td class="w">にごり米酒</td><td>₩4,000</td></tr>
-<tr><th scope="row">ソフトドリンク<br/><span style="font-weight:400;color:var(--muted);font-size:13px">음료</span></th><td class="w">—</td><td>₩2,000</td></tr>
-</tbody>
-</table>
-<div class="menu-note">
-<b>注文の前に</b>
-<ul>
-<li>タッカルビは<b>1卓2人前から</b>。味は1人前ずつ選べます（例：塩1＋ヤンニョム1）。</li>
-<li>300gは<b>骨を除いた正味</b>の量です。鶏せせりは200g。</li>
-<li><b>チャーハンはありません。</b>締めはおにぎり・麺・おこげスープで。</li>
-<li>練り物スープと茶碗蒸しは<b>どの卓にも無料</b>で付きます。</li>
-<li>店内のメニュー板は韓国語ですが、このページが日本語の全メニューです。「<i>ソグム</i>（塩）」「<i>カンジャン</i>（醤油）」「<i>ヤンニョム</i>」と伝えれば通じます。</li>
-<li>店内飲食のみ。持ち帰り・デリバリーはありません。</li>
-</ul>
-</div>
-<div class="pair">
-<figure>
-<img alt="ヤンニョムに漬けた骨なしタッカルビ300g。エリンギとししとうを添えて" decoding="async" height="750" loading="lazy" src="../images/marinated-raw.jpg?v=20261214" width="1000"/>
-<figcaption>ヤンニョム炭火タッカルビ 300g — エリンギ・ししとう添え</figcaption>
-</figure>
-<figure>
-<img alt="塩焼きの鶏せせり200g。エリンギとししとうを添えて" decoding="async" height="750" loading="lazy" src="../images/salt-moksal.jpg?v=20261214" width="1000"/>
-<figcaption>塩焼き鶏せせり 200g — タンモクサル</figcaption>
-</figure>
-</div>
-</div>
-<aside class="menu-side">
-<figure>
-<img alt="店内に掲示されている韓国語のメニュー板。メイン・サイド・酒類の価格" decoding="async" height="1050" loading="lazy" src="../images/menu-board.jpg?v=20261214" width="1400"/>
-<figcaption>店内のメニュー板（韓国語・2026年6月撮影）</figcaption>
-</figure>
-<div class="pick">
-<h4>初めての方へ</h4>
-<p>
-<strong>塩1人前＋ヤンニョム1人前</strong>に、チュモクパプとヨルムキムチ冷麺をシェアするのがおすすめ。
-            炭火そのものの味から始めて、甘辛い味で締める順番です。
-            <span style="color:var(--muted);font-size:13px">（2人で約₩39,000）</span>
-</p>
-</div>
-</aside>
-</div>
-</div>
+<h2>メニューと価格</h2>
+<p class="lead">炭火で焼いて食べるものだけをまとめました。タッカルビは1人前300g（骨を除いた身）で、1テーブル合計2人前からご注文いただけます。</p>
+</div><div class="menu-board"><div class="menu-chapter"><div class="menu-chapter-head"><p class="no">01</p><h3>炭火の上で</h3><p class="sub">MAIN · 300 g BONELESS</p></div><div class="menu-cards"><article class="menu-card"><figure class="menu-card-fig"><img alt="エリンギと青唐辛子を添えた味付けタッカルビ300g" decoding="async" height="750" loading="lazy" src="../images/marinated-raw.jpg" width="1000"/><figcaption><span>FIG. 05</span><span>300 g · 骨なし</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>味付け炭火タッカルビ</h4><span class="kana" lang="ko">양념숯불닭갈비 · ヤンニョム</span><span class="menu-tag">看板</span></div><p class="menu-card-desc">自家製のタレに漬けた骨なし鶏もも肉。400度の窯で一度下焼きし、網で仕上げます。炭の香りと甘辛いコクが看板の味。</p><p class="menu-card-price">₩14,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="エリンギと青唐辛子を添えた塩味の炭火タッカルビ300g" decoding="async" height="750" loading="lazy" src="../images/menu-salt.jpg" width="1000"/><figcaption><span>FIG. 06</span><span>300 g · 骨なし</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>塩炭火タッカルビ</h4><span class="kana" lang="ko">소금숯불닭갈비 · ソグム</span><span class="menu-tag">一番人気</span></div><p class="menu-card-desc">最初の注文でいちばん選ばれる、塩だけで味を決めたタッカルビ。炭の香りと肉の歯ごたえをまっすぐに。</p><p class="menu-card-price">₩14,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="照りのある醤油味の炭火タッカルビ300g" decoding="async" height="750" loading="lazy" src="../images/menu-soy.jpg" width="1000"/><figcaption><span>FIG. 07</span><span>300 g · 骨なし</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>醤油炭火タッカルビ</h4><span class="kana" lang="ko">간장숯불닭갈비 · カンジャン</span></div><p class="menu-card-desc">辛さは控えめ、うまみはしっかり。甘すぎない醤油味で、ご家族での食事にも。</p><p class="menu-card-price">₩14,000</p></div></article><article class="menu-card"><div class="menu-plate"><p class="mono">NECK MEAT · 塩</p><p class="plate-name">塩炭火鶏首肉</p><p class="note">200 g · 炭火で焼く鶏首肉</p></div><div class="menu-card-body"><p class="menu-card-desc">鶏の首肉を自家製の塩ダレで整え、炭火で焼き上げます。淡白で噛みごたえのある200g。</p><p class="menu-card-price">₩14,000</p></div></article></div></div><div class="menu-chapter"><div class="menu-chapter-head"><p class="no">02</p><h3>サイドと締め</h3><p class="sub">SIDES &amp; FINISHERS</p></div><div class="menu-cards"><article class="menu-card"><figure class="menu-card-fig"><img alt="大根の酢漬けと青唐辛子を添えた辛い鶏足400g" decoding="async" height="750" loading="lazy" src="../images/menu-dakbal.jpg" width="1000"/><figcaption><span>FIG. 08</span><span>400 g</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>チョンチュン辛鶏足</h4><span class="kana" lang="ko">청춘불닭발 · プルタッカル</span><span class="menu-tag">BEST</span></div><p class="menu-card-desc">やわらかい鶏足と辛いスープの組み合わせ。焼き物の合間にシェアする熱い一皿、400g。</p><p class="menu-card-price">₩16,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="大根若菜キムチのスープでいただく冷たい麺" decoding="async" height="750" loading="lazy" src="../images/makguksu.jpg" width="1000"/><figcaption><span>FIG. 09</span><span>1人前</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>ヨルムキムチまき麺</h4><span class="kana" lang="ko">열무김치말이국수</span></div><p class="menu-card-desc">自家製の大根若菜キムチで仕立てた冷たい麺。焼き肉のあとの口直しに。</p><p class="menu-card-price">₩6,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="ネギ・海苔・ごまをのせた温かいカラククス" decoding="async" height="750" loading="lazy" src="../images/garakguksu.jpg" width="1000"/><figcaption><span>FIG. 10</span><span>1人前</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>カラククス</h4><span class="kana" lang="ko">가락국수</span></div><p class="menu-card-desc">あっさりした温かいスープの麺。ネギと海苔をのせた、やさしい締めの一杯。</p><p class="menu-card-price">₩6,000</p></div></article><article class="menu-card"><figure class="menu-card-fig"><img alt="飛び子と海苔をのせたおにぎり用のご飯" decoding="async" height="750" loading="lazy" src="../images/jumeokbap.jpg" width="1000"/><figcaption><span>FIG. 11</span><span>1人前</span></figcaption></figure><div class="menu-card-body"><div class="menu-card-name"><h4>チュモクパプ（おにぎり）</h4><span class="kana" lang="ko">주먹밥</span></div><p class="menu-card-desc">飛び子・海苔・たくあんを手袋で混ぜて丸める。辛さを和らげる頼れるサイド。</p><p class="menu-card-price">₩5,000</p></div></article></div><div class="menu-list"><div class="menu-row"><span class="no">S-05</span><div><h4>チーズフォンデュ<span class="kana" lang="ko">퐁듀치즈</span><span class="w">1皿</span></h4><p class="desc">辛いタッカルビに絡める濃厚チーズ。Naver予約での来店時はサービスでも出ます。</p></div><p class="price">₩5,000</p></div><div class="menu-row"><span class="no">S-06</span><div><h4>テンジャンチゲ<span class="kana" lang="ko">된장찌개</span><span class="w">1人前</span></h4><p class="desc">ぐつぐつ煮える大豆味噌チゲ。肉のあとにほっとする温かい一杯。</p></div><p class="price">₩5,000</p></div><div class="menu-row"><span class="no">S-07</span><div><h4>ヌルンジ<span class="kana" lang="ko">누룽지</span><span class="w">土鍋</span></h4><p class="desc">土鍋で煮たおこげスープ。食後の最後に香ばしい余韻を。</p></div><p class="price">₩4,000</p></div></div></div></div><div class="menu-note"><b>ご注文の前に</b><ul><li>タッカルビは<b>1テーブル合計2人前から</b>。味は1人前ずつ選べます。</li><li>1人前300gは<b>骨を除いた身</b>の重さです。鶏首肉は200gです。</li><li><b>焼き飯（ポックムパプ）はありません。</b>締めはおにぎり・麺・ヌルンジで。</li><li>練り物スープと茶碗蒸しは<b>基本のセッティングに含まれます</b>。</li><li>お酒・飲み物はここには載せていません。<b>店内でご案内します。</b></li></ul></div><div class="menu-pick"><h4>はじめての方へ</h4><p><strong>塩1人前＋味付け1人前</strong>に、おにぎりとヨルムキムチまき麺を添える組み合わせがおすすめ。淡白に始めて、甘辛く締める順番です。<span class="note">2人で約39,000ウォン</span></p></div></div>
 </section><section class="section section--coal" id="about">
 <div class="wrap">
 <div class="section-head">
@@ -1172,21 +1217,18 @@ a.rc-link:hover{color:var(--acc)}
 </div>
 <div class="finish">
 <article>
-<img alt="とびこ・韓国のり・たくあんを混ぜて握るチュモクパプの材料" decoding="async" height="750" loading="lazy" src="../images/jumeokbap.jpg?v=20261214" width="1000"/>
 <div class="body">
 <h3>チュモクパプ（おにぎり）<em>₩5,000</em></h3>
 <p>ご飯・とびこ・韓国のり・たくあん。手袋をして混ぜて握ります。残った鶏肉と一緒にどうぞ。</p>
 </div>
 </article>
 <article>
-<img alt="ヨルムキムチと氷の浮かぶ冷たいスープの細麺" decoding="async" height="750" loading="lazy" src="../images/makguksu.jpg?v=20261214" width="1000"/>
 <div class="body">
 <h3>ヨルムキムチ冷麺スープ<em>₩6,000</em></h3>
 <p>冷たく酸味のあるスープが、炭火のあとにちょうどいい。カラククス6,000ウォンも。</p>
 </div>
 </article>
 <article>
-<img alt="ねぎ・韓国のり・ごまをのせたカラククス" decoding="async" height="750" loading="lazy" src="../images/garakguksu.jpg?v=20261214" width="1000"/>
 <div class="body">
 <h3>カラククス<em>₩6,000</em></h3>
 <p>温かい煮干しスープの細麺。寒い夜はこちら。ヌルンジ（おこげスープ）4,000ウォンも温かい締めです。</p>
