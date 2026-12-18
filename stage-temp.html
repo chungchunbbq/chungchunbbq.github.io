@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>stage (temporary)</title>
+<style>html,body{margin:0;padding:0;background:#eee}iframe{border:0;display:block;background:#fff}</style>
+</head>
+<body>
+<iframe id="f"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const w = parseInt(q.get('w') || '390', 10);
+const y = parseInt(q.get('y') || '0', 10);
+const path = q.get('p') || '/';
+const h = parseInt(q.get('h') || '945', 10);
+const f = document.getElementById('f');
+f.width = w; f.height = h; f.src = path;
+f.addEventListener('load', () => {
+  const d = f.contentDocument, win = f.contentWindow;
+  d.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  const target = d.querySelector('#menu');
+  const top = target ? Math.round(target.getBoundingClientRect().top + win.scrollY) : 0;
+  win.scrollTo({top: top + y, behavior: 'instant'});
+});
+</script>
+</body>
+</html>
