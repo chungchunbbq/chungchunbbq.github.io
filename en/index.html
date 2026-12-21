@@ -521,6 +521,21 @@ a.rc-link:hover{color:var(--acc)}
   .sticky-bar svg{width:15px;height:15px;flex:0 0 auto}
 }
 
+/* ── 영문 릴스 (Osan AB) ───────────────────── */
+.reel-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(34px,4.5vw,56px)}
+.reel-card{margin:0;width:100%;max-width:360px;min-width:0;justify-self:center}
+.reel-frame{position:relative;background:var(--coal);padding:8px}
+.reel-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000}
+.reel-card figcaption{display:flex;justify-content:space-between;gap:14px;padding-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);line-height:1.5}
+.reel-copy{min-width:0}
+.reel-points{border-top:1px solid var(--fg)}
+.reel-points li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1.6vw,20px);padding:16px 0;border-bottom:1px solid var(--rule-soft)}
+.reel-points .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--acc);padding-top:4px}
+.reel-points p{font-size:14.5px;line-height:1.8;color:var(--fg-2)}
+.reel-points b{color:var(--fg);font-weight:600}
+.reel-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.reel-note{margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;line-height:1.8;text-transform:uppercase;color:var(--mut)}
+
 /* ── 반응형 ────────────────────────────────── */
 @media (max-width:980px){
   .hero{padding-top:clamp(28px,6vw,48px)}
@@ -534,6 +549,8 @@ a.rc-link:hover{color:var(--acc)}
   .section-head{grid-template-columns:1fr;align-items:start}
   .section-head h2,.section-head .lead{grid-column:1}
   .summary-grid{grid-template-columns:1fr}
+  .reel-grid{grid-template-columns:1fr;gap:30px}
+  .reel-card{max-width:320px}
   .story-chapter{grid-template-columns:1fr}
   .story-chapter:nth-child(even) .story-fig,.story-chapter:nth-child(even) .story-text{order:initial}
   .features{grid-template-columns:1fr 1fr}
@@ -587,7 +604,7 @@ a.rc-link:hover{color:var(--acc)}
 }
 @media (max-width:560px){
   .hero h1{font-size:clamp(46px,13.5vw,72px)}
-  .hero-cta .btn{flex:1 1 auto}
+  .hero-cta .btn,.reel-cta .btn{flex:1 1 auto}
   .stat>b{font-size:20px}
   .features{grid-template-columns:1fr}
   .feature:nth-child(even){padding-left:0;border-left:0}
@@ -978,6 +995,32 @@ a.rc-link:hover{color:var(--acc)}
     }
   ]
 }</script>
+<!-- Structured data: video (English reel) -->
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Real Charcoal KBBQ Near Osan AB — Cheongchun Charcoal Dakgalbi reel",
+  "description": "A 19-second reel of real charcoal Korean BBQ near Osan Air Base (Osan AB) in Songtan, Pyeongtaek: 400°C oven-seared boneless chicken finished over live charcoal at the table, 300 g per serving at ₩14,000, with free steamed egg and fishcake soup.",
+  "thumbnailUrl": [
+    "https://chungchunbbq.github.io/videos/cheongchun-us-military-reel-poster.jpg"
+  ],
+  "uploadDate": "2026-12-21T21:30:00+09:00",
+  "duration": "PT19S",
+  "contentUrl": "https://chungchunbbq.github.io/videos/cheongchun-us-military-reel.mp4",
+  "encodingFormat": "video/mp4",
+  "width": 1080,
+  "height": 1920,
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Restaurant",
+    "@id": "https://chungchunbbq.github.io/en/#restaurant",
+    "name": "Cheongchun Charcoal Dakgalbi (청춘숯불닭갈비 평택송탄본점)",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://chungchunbbq.github.io/images/logo.jpg"
+    }
+  }
+}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1004,6 +1047,7 @@ a.rc-link:hover{color:var(--acc)}
 </header>
 <main id="main">
 <!-- ══ HERO ════════════════════════════════════ -->
+<!-- ══ WATCH · REEL (OSAN AB) ══════════════════ -->
 <!-- ══ AT A GLANCE ═════════════════════════════ -->
 <!-- ══ WHY / THE GRILL ═════════════════════════ -->
 <!-- ══ MENU ════════════════════════════════════ -->
@@ -1046,7 +1090,38 @@ a.rc-link:hover{color:var(--acc)}
 <li><span>Per serving</span><b>from ₩14,000<small>Min. 2 servings · 300 g boneless</small></b></li>
 <li><span>Included</span><b>Fishcake soup · steamed egg<small>with every table</small></b></li>
 <li><span>Corkage</span><b>Free · 1 bottle per table<small>except drinks we sell</small></b></li>
-</ul></div></div></section><section class="section" id="summary">
+</ul></div></div></section><section class="section" id="reel">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker">Watch · Reel</p>
+<h2>Watch: Real Charcoal KBBQ Near Osan AB</h2>
+<p class="lead">Nineteen seconds inside Cheongchun — real charcoal, boneless chicken seared at 400°C, and the Songtan Market alley off-base near Osan AB (Osan Air Base). Here is what your table looks like before you come.</p>
+</div>
+<div class="reel-grid">
+<figure class="reel-card">
+<div class="reel-frame">
+<video aria-label="Cheongchun Charcoal Dakgalbi reel: real charcoal KBBQ near Osan AB (19 seconds)" controls height="1920" playsinline poster="../videos/cheongchun-us-military-reel-poster.jpg" preload="metadata" width="1080">
+<source src="../videos/cheongchun-us-military-reel.mp4" type="video/mp4"/>
+<a href="../videos/cheongchun-us-military-reel.mp4">Download the reel (MP4, 19 sec)</a>
+</video>
+</div>
+<figcaption><span>REEL · 0:19</span><span>CHARCOAL · SONGTAN · OSAN AB</span></figcaption>
+</figure>
+<div class="reel-copy">
+<ul class="reel-points">
+<li><span class="no">01</span><p><b>Real charcoal fire, no iron plate.</b> Every table gets its own brazier of glowing charcoal with a wire grill on top — the meat is seared first at 400°C, then you finish it yourself.</p></li>
+<li><span class="no">02</span><p><b>300 g per serving · ₩14,000.</b> Boneless chicken, about $10 a serving, minimum two servings per table. Salt, soy and marinated flavors can be mixed one serving at a time.</p></li>
+<li><span class="no">03</span><p><b>Steamed egg and fishcake soup, free.</b> They come with the table setting at no charge, and corkage is free for one bottle per table.</p></li>
+</ul>
+<div class="reel-cta">
+<a class="btn btn--ember" href="https://m.place.naver.com/restaurant/1754066702" rel="noopener" target="_blank">Book a table</a>
+<a class="btn btn--ghost" href="#menu">See the menu</a>
+</div>
+<p class="reel-note">Mon–Sat 4:00–11:00 pm · closed Sundays · 11–12 min walk from Songtan Station Exit 1 · 8–10 min by car from Osan AB &amp; the SED</p>
+</div>
+</div>
+</div>
+</section><section class="section" id="summary">
 <div class="wrap">
 <div class="section-head">
 <p class="kicker">At a glance</p>
