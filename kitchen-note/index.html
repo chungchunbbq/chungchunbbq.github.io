@@ -153,6 +153,65 @@
     font-size:12px;padding:5px 9px;cursor:pointer
   }
 
+  /* ---------- folders ---------- */
+  [hidden]{display:none !important}
+  .folderbar{
+    position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
+    margin:0 -16px 12px;padding:8px 16px;background-color:var(--paper);
+    border-bottom:1px solid var(--line)
+  }
+  @media (min-width:760px){ .folderbar{margin:0 -26px 12px;padding:8px 26px} }
+  .folderback{
+    flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;
+    border:1px solid var(--line);border-radius:999px;background:var(--paper-2);
+    color:var(--accent-ink);font-size:13.5px;font-weight:600;padding:8px 14px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:background .12s,transform .08s;white-space:nowrap
+  }
+  .folderback:active{transform:scale(.97);background:var(--paper-3)}
+  .foldernow{display:flex;align-items:center;gap:6px;min-width:0;flex:1;justify-content:flex-end}
+  .foldernow .ficon{font-size:20px;line-height:1;flex:none}
+  .foldernow .fname{
+    font-family:var(--font-title);font-weight:800;font-size:17px;letter-spacing:-.02em;
+    color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  .foldernow .fcount{flex:none;font-size:12.5px;color:var(--ink-2);font-weight:600;white-space:nowrap}
+  .foldershead{display:flex;align-items:baseline;gap:9px;margin:0 2px 10px}
+  .foldershead h2{font-family:var(--font-title);font-size:17px;font-weight:800;margin:0;letter-spacing:-.02em}
+  .foldershead .hint{font-size:11.5px;color:var(--ink-2);margin-left:auto;text-align:right;line-height:1.35}
+  .foldergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+  @media (min-width:560px){ .foldergrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} }
+  .foldercard{
+    display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;min-height:104px;
+    padding:12px 12px 11px;border:1px solid var(--line);border-radius:16px;
+    background:var(--paper-2);box-shadow:var(--shadow);text-align:left;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:transform .12s,border-color .12s
+  }
+  .foldercard:active{transform:scale(.975);border-color:var(--line-2)}
+  .foldercard .ftop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .foldercard .ficon{
+    flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    font-size:20px;line-height:1;background:var(--paper-3)
+  }
+  .foldercard .fcount{
+    flex:none;font-family:var(--font-label);font-size:16px;color:var(--accent-ink);
+    font-variant-numeric:tabular-nums
+  }
+  .foldercard .fname{
+    font-family:var(--font-title);font-size:15.5px;font-weight:800;letter-spacing:-.02em;
+    color:var(--ink);line-height:1.3
+  }
+  .foldercard .fdesc{
+    font-size:11px;color:var(--ink-2);line-height:1.35;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  .foldercard.allcard{
+    grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;gap:10px;
+    padding:11px 12px;border:1.5px solid var(--accent)
+  }
+  .foldercard.allcard .fmeta{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .foldercard.allcard .fname{color:var(--accent-ink);font-size:16px}
+  .foldercard.allcard .fcount{color:var(--accent-ink)}
+
   /* ---------- cards ---------- */
   .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
   @media (min-width:760px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px} }
@@ -632,6 +691,23 @@
       <button type="button" data-c="커피·디저트" id="cCoffee">커피·디저트</button>
     </div>
 
+    <div class="folderbar" id="folderbar" hidden>
+      <button type="button" class="folderback" id="folderBack">
+        <span aria-hidden="true">←</span> 폴더 목록으로
+      </button>
+      <div class="foldernow" aria-live="polite">
+        <span class="ficon" id="folderIcon" aria-hidden="true">📁</span>
+        <span class="fname" id="folderName"></span>
+        <span class="fcount" id="folderCount"></span>
+      </div>
+    </div>
+
+    <div class="foldershead" id="foldersHead">
+      <h2>폴더별로 찾기</h2>
+      <span class="hint">폴더를 누르면<br>그 안의 레시피만 보여요</span>
+    </div>
+    <div class="foldergrid" id="folders" role="group" aria-label="레시피 폴더 목록"></div>
+
     <div class="cards" id="cards"></div>
 
     <div class="empty" id="empty" hidden>
@@ -747,15 +823,89 @@
 
   function haystack(r){
     var items = allItems(r);
-    var parts = [r.title, r.summary, r.kicker, r.cat || "", (r.tags || []).join(" ")];
+    var parts = [r.title, r.summary, r.kicker, r.folder || "", r.cat || "", (r.tags || []).join(" ")];
     for (var i = 0; i < items.length; i++) parts.push(items[i].name, items[i].kw, items[i].note, items[i].video);
     var ex = r.extras || [];
     for (var j = 0; j < ex.length; j++) parts.push(ex[j].name, ex[j].note);
     return parts.join(" ").toLowerCase();
   }
 
+  var FOLDERS = [
+    { name: "소스류", icon: "🥫", desc: "소스·양념·드레싱·분말" },
+    { name: "고기류", icon: "🥩", desc: "닭·돼지·소고기 요리" },
+    { name: "김치류", icon: "🥬", desc: "김치·겉절이" },
+    { name: "절임류", icon: "🥒", desc: "장아찌·피클·절임" },
+    { name: "칵테일류", icon: "🍸", desc: "칵테일·하이볼·주류·음료" },
+    { name: "토스트류", icon: "🍞", desc: "토스트·샌드위치·빵" },
+    { name: "국·찌개류", icon: "🍲", desc: "국·찌개·해장국" },
+    { name: "떡볶이·면류", icon: "🍜", desc: "떡볶이·면·국수" },
+    { name: "밥·김밥류", icon: "🍙", desc: "밥·김밥·죽" },
+    { name: "반찬류", icon: "🥗", desc: "전·무침·볶음·구이" },
+    { name: "디저트·간식류", icon: "🍰", desc: "케이크·쿠키·젤라또" },
+    { name: "주방 꿀팁", icon: "💡", desc: "손질·보관·청소 꿀팁" }
+  ];
+
   var filterMode = "all";
   var catMode = "all";
+  var folderSel = null;   /* null = 폴더 목록, "__all__" = 전체 보기, 그 밖 = 폴더 이름 */
+
+  function folderMeta(name){
+    for (var i = 0; i < FOLDERS.length; i++) { if (FOLDERS[i].name === name) return FOLDERS[i]; }
+    return { name: name, icon: "📁", desc: "" };
+  }
+
+  function folderCounts(){
+    var counts = {}, i;
+    for (i = 0; i < FOLDERS.length; i++) counts[FOLDERS[i].name] = 0;
+    for (i = 0; i < RECIPES.length; i++) {
+      var f = RECIPES[i].folder;
+      if (f && counts.hasOwnProperty(f)) counts[f]++;
+    }
+    return counts;
+  }
+
+  function renderFolders(){
+    var counts = folderCounts(), out = "";
+    out += '<button type="button" class="foldercard allcard" data-folder="__all__">' +
+      '<span class="ficon" aria-hidden="true">📚</span>' +
+      '<span class="fmeta"><span class="fname">전체 보기</span>' +
+        '<span class="fdesc">모든 폴더의 레시피 ' + RECIPES.length + '개를 한 번에</span></span>' +
+      '<span class="fcount">' + RECIPES.length + '</span>' +
+    '</button>';
+    for (var i = 0; i < FOLDERS.length; i++) {
+      var f = FOLDERS[i], n = counts[f.name] || 0;
+      if (!n) continue;
+      out += '<button type="button" class="foldercard" data-folder="' + esc(f.name) + '">' +
+        '<span class="ftop"><span class="ficon" aria-hidden="true">' + f.icon + '</span>' +
+          '<span class="fcount">' + n + '</span></span>' +
+        '<span class="fname">' + esc(f.name) + '</span>' +
+        '<span class="fdesc">' + esc(f.desc) + '</span>' +
+      '</button>';
+    }
+    $("#folders").innerHTML = out;
+  }
+
+  function resetCatButtons(){
+    var cs = $("#cats"); if (!cs) return;
+    var cb = cs.querySelectorAll("button[data-c]");
+    for (var j = 0; j < cb.length; j++) cb[j].classList.toggle("on", cb[j].getAttribute("data-c") === "all");
+  }
+
+  function resetFolderNav(){
+    folderSel = null;
+    filterMode = "all";
+    catMode = "all";
+    var qEl = $("#q"); if (qEl) qEl.value = "";
+    var fs = $("#filters");
+    if (fs) {
+      var fb = fs.querySelectorAll("button[data-f]");
+      for (var i = 0; i < fb.length; i++) fb[i].classList.toggle("on", fb[i].getAttribute("data-f") === "all");
+    }
+    resetCatButtons();
+    renderHome();
+    window.scrollTo(0, 0);
+  }
+
   function renderHome(){
     var q = ($("#q").value || "").trim().toLowerCase();
     var nVideo = 0, nDail = 0, nAc = 0, i;
@@ -764,21 +914,43 @@
       else if (RECIPES[i].origin === "dail") nDail++;
       else nVideo++;
     }
+    var catOn = (filterMode === "acoustic" || folderSel === "칵테일류") && catMode !== "all";
     var list = RECIPES.filter(function(r){
       var ok = !q || haystack(r).indexOf(q) !== -1;
+      if (folderSel && folderSel !== "__all__") ok = ok && r.folder === folderSel;
       if (filterMode === "video") ok = ok && isRich(r);
       if (filterMode === "dail") ok = ok && r.origin === "dail";
-      if (filterMode === "acoustic") { ok = ok && r.origin === "acoustic"; if (catMode !== "all") ok = ok && r.cat === catMode; }
+      if (filterMode === "acoustic") ok = ok && r.origin === "acoustic";
+      if (catOn) ok = ok && r.cat === catMode;
       return ok;
     });
-    $("#cards").innerHTML = list.map(cardHTML).join("");
-    $("#empty").hidden = list.length > 0;
+    var board = !folderSel && !q && filterMode === "all";
+    renderFolders();
+    $("#folders").hidden = !board;
+    if ($("#foldersHead")) $("#foldersHead").hidden = !board;
+    $("#cards").hidden = board;
+    $("#cards").innerHTML = board ? "" : list.map(cardHTML).join("");
+    $("#empty").hidden = board || list.length > 0;
     $("#qClear").hidden = q.length === 0;
+    if ($("#folderbar")) $("#folderbar").hidden = board;
+    if (!board) {
+      var icon = "📁", name = "";
+      if (folderSel === "__all__") { icon = "📚"; name = "전체 보기"; }
+      else if (folderSel) { var fm = folderMeta(folderSel); icon = fm.icon; name = folderSel; }
+      else if (q) { icon = "🔎"; name = "검색 결과"; }
+      else if (filterMode === "video") { icon = "🎬"; name = "영상·인스타 추출"; }
+      else if (filterMode === "dail") { icon = "🏠"; name = "da.il_home"; }
+      else if (filterMode === "acoustic") { icon = "🍸"; name = "어쿠스틱 드링크"; }
+      if (catOn) name += " · " + catMode;
+      if ($("#folderIcon")) $("#folderIcon").textContent = icon;
+      if ($("#folderName")) $("#folderName").textContent = name;
+      if ($("#folderCount")) $("#folderCount").textContent = list.length + "개";
+    }
     if ($("#fAll")) $("#fAll").textContent = "전체 " + RECIPES.length;
     if ($("#fVideo")) $("#fVideo").textContent = "영상·인스타 " + nVideo;
     if ($("#fDail")) $("#fDail").textContent = "da.il_home " + nDail;
     if ($("#fAcoustic")) $("#fAcoustic").textContent = "어쿠스틱 드링크 " + nAc;
-    if ($("#cats")) $("#cats").hidden = filterMode !== "acoustic";
+    if ($("#cats")) $("#cats").hidden = !(filterMode === "acoustic" || (folderSel === "칵테일류" && filterMode === "all"));
     $("#coverCount").textContent = String(RECIPES.length);
     $("#footCount").textContent = "레시피 " + RECIPES.length + "개";
   }
@@ -1134,10 +1306,21 @@
   $("#qClear").addEventListener("click", function(){
     $("#q").value = ""; renderHome(); $("#q").focus();
   });
+  if ($("#folders")) $("#folders").addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest("button[data-folder]") : null;
+    if (!b) return;
+    folderSel = b.getAttribute("data-folder") || "__all__";
+    catMode = "all";
+    resetCatButtons();
+    renderHome();
+    window.scrollTo(0, 0);
+  });
+  if ($("#folderBack")) $("#folderBack").addEventListener("click", resetFolderNav);
   $("#filters").addEventListener("click", function(e){
     var b = e.target && e.target.closest ? e.target.closest("button[data-f]") : null;
     if (!b) return;
     filterMode = b.getAttribute("data-f") || "all";
+    if (filterMode !== "acoustic") { catMode = "all"; resetCatButtons(); }
     var all = $("#filters").querySelectorAll("button[data-f]");
     for (var i = 0; i < all.length; i++) {
       if (all[i] === b) all[i].classList.add("on"); else all[i].classList.remove("on");
@@ -1428,6 +1611,7 @@
     RECIPES = null;
     current = null;
     if ($("#cards")) $("#cards").innerHTML = "";
+    if ($("#folders")) $("#folders").innerHTML = "";
     if ($("#detailBody")) $("#detailBody").innerHTML = "";
     if ($("#barTitle")) $("#barTitle").textContent = "";
     if ($("#barSrc")) { $("#barSrc").setAttribute("href", "#"); }
