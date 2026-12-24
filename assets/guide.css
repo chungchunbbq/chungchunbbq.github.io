@@ -370,6 +370,19 @@ main{display:block}
   .guide-hero .hero-cta .btn{flex:1 1 auto}
   .menu-table th,.menu-table td{padding:11px 8px}
 }
+@media (max-width:640px){
+  .table-wrap:has(.compare-table){overflow-x:visible}
+  .compare-table{min-width:0;display:block}
+  .compare-table thead{display:none}
+  .compare-table tbody,.compare-table tr,.compare-table th,.compare-table td{display:block;width:auto}
+  .compare-table tr{padding:14px 0;border-top:1px solid var(--fg)}
+  .compare-table th[scope="row"]{width:auto;padding:0 0 8px;border:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .compare-table td{padding:0 0 10px;border:0;word-break:normal}
+  .compare-table td::before{content:attr(data-label);display:block;margin-bottom:3px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .compare-table td.col-ours{background:transparent;padding:0 0 0 12px;border-left:3px solid var(--acc)}
+  .compare-table td.col-ours::before{color:var(--acc)}
+  .compare-table td:last-child{padding-bottom:0}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
