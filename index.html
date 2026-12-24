@@ -597,7 +597,18 @@ a.rc-link:hover{color:var(--acc)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .editorial-figure:hover img{transform:none}
-}</style>
+}
+/* ── 방문 가이드 카드 ───────────────────────── */
+.guide-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,24px);margin-top:clamp(34px,4.5vw,56px)}
+.guide-card{display:flex;flex-direction:column;min-width:0;padding:24px 22px 22px;border:1px solid var(--rule);background:var(--card);transition:border-color .2s,transform .2s}
+.guide-card:hover{border-color:var(--fg);transform:translateY(-2px)}
+.guide-card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.guide-card h3{margin-top:10px;font-size:clamp(21px,2vw,27px);font-weight:500;line-height:1.22;color:var(--fg)}
+.guide-card p{margin-top:10px;font-size:13.5px;line-height:1.78;color:var(--mut);flex:1 1 auto}
+.guide-card .go{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule-soft);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+.guide-card:hover .go{color:var(--acc)}
+@media (max-width:760px){.guide-cards{grid-template-columns:1fr}}
+</style>
 <!-- 구조화 데이터: 매장(Restaurant) + 메뉴(Menu) -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -1335,6 +1346,34 @@ a.rc-link:hover{color:var(--acc)}
 <a class="btn btn--ghost" href="tel:0316628553">전화 예약</a>
 </div>
 </div>
+</section><!-- ══ 방문 가이드 ═════════════════════════════ --><section class="section section--deep" id="guides">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker">Visitor Guides</p>
+<h2>더 깊이 읽는 송탄 숯불닭갈비 가이드</h2>
+<p class="lead">처음 오시는 분, 해외에서 오시는 분을 위해 길 안내·주문 팁·철판과의 차이를 세 편의 가이드로 정리했습니다.</p>
+</div>
+<div class="guide-cards">
+<a class="guide-card" href="/guide/songtan-dakgalbi/">
+<span class="tag">한국어 · 완벽 가이드</span>
+<h3>송탄 숯불닭갈비 완벽 가이드</h3>
+<p>400도 화덕 초벌과 참숯 석쇠의 차이, 2인·3~4인·단체 추천 조합, 메뉴·가격, 콜키지, 송탄역 도보·주차·예약 방법.</p>
+<span class="go">가이드 읽기 →</span>
+</a>
+<a class="guide-card" href="/en/osan-ab-guide/">
+<span class="tag">English · Osan AB &amp; SED</span>
+<h3>How to Visit from Osan AB &amp; the SED</h3>
+<p>오산 공군기지 정문·신장동 SED에서 택시로 8~10분, 송탄역 1번 출구 도보 11~12분. 한국어 택시 카드와 영문 주문 가이드.</p>
+<span class="go">가이드 읽기 →</span>
+</a>
+<a class="guide-card" href="/en/charcoal-vs-pan/">
+<span class="tag">English · Style guide</span>
+<h3>Charcoal Dakgalbi vs. Pan-Fried Dakgalbi</h3>
+<p>철판 닭갈비와 참숯 숯불닭갈비의 차이, 소금·간장·양념 맵기와 조합, 기본 상차림과 마무리 메뉴.</p>
+<span class="go">가이드 읽기 →</span>
+</a>
+</div>
+</div>
 </section><section class="section" id="faq">
 <div class="wrap">
 <div class="section-head">
@@ -1505,6 +1544,8 @@ a.rc-link:hover{color:var(--acc)}
 <li><a href="#table">기본 상차림·서비스</a></li>
 <li><a href="#visit">오시는 길·주차</a></li>
 <li><a href="#faq">자주 묻는 질문</a></li>
+<li><a href="#guides">방문 가이드</a></li>
+<li><a href="/guide/songtan-dakgalbi/">송탄 숯불닭갈비 가이드</a></li>
 </ul>
 </div>
 <div>

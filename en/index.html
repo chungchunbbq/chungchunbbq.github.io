@@ -617,7 +617,18 @@ a.rc-link:hover{color:var(--acc)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .editorial-figure:hover img{transform:none}
-}</style>
+}
+/* ── Visitor guide cards ────────────────────── */
+.guide-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,24px);margin-top:clamp(34px,4.5vw,56px)}
+.guide-card{display:flex;flex-direction:column;min-width:0;padding:24px 22px 22px;border:1px solid var(--rule);background:var(--card);transition:border-color .2s,transform .2s}
+.guide-card:hover{border-color:var(--fg);transform:translateY(-2px)}
+.guide-card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.guide-card h3{margin-top:10px;font-size:clamp(21px,2vw,27px);font-weight:500;line-height:1.22;color:var(--fg)}
+.guide-card p{margin-top:10px;font-size:13.5px;line-height:1.78;color:var(--mut);flex:1 1 auto}
+.guide-card .go{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule-soft);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+.guide-card:hover .go{color:var(--acc)}
+@media (max-width:760px){.guide-cards{grid-template-columns:1fr}}
+</style>
 <!-- Structured data: restaurant (English) -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -1458,6 +1469,34 @@ a.rc-link:hover{color:var(--acc)}
 <a class="btn btn--ghost" href="tel:+82316628553">Call us</a>
 </div>
 </div>
+</section><!-- ══ VISITOR GUIDES ══════════════════════════ --><section class="section section--deep" id="guides">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker">Visitor Guides</p>
+<h2>Three guides for your first visit</h2>
+<p class="lead">Directions from Osan AB and the SED, the difference between charcoal and pan-fried dakgalbi, and a full Korean-language guide — all in one place.</p>
+</div>
+<div class="guide-cards">
+<a class="guide-card" href="/en/osan-ab-guide/">
+<span class="tag">English · Osan AB &amp; SED</span>
+<h3>How to Visit from Osan AB &amp; the SED</h3>
+<p>8–10 minutes by taxi from the Osan AB main gate and Shinjang-dong SED, or 11–12 minutes on foot from Songtan Station Exit 1 — with a Korean taxi card, hours, parking and an ordering guide.</p>
+<span class="go">Read the guide →</span>
+</a>
+<a class="guide-card" href="/en/charcoal-vs-pan/">
+<span class="tag">English · Style guide</span>
+<h3>400°C Oven-Seared Charcoal Dakgalbi vs. Pan-Fried Dakgalbi</h3>
+<p>No iron pan, no fried rice. How the flavors compare, what comes with the table, and how to finish your meal.</p>
+<span class="go">Read the guide →</span>
+</a>
+<a class="guide-card" href="/guide/songtan-dakgalbi/" hreflang="ko" lang="ko">
+<span class="tag">Korean · 송탄 숯불닭갈비</span>
+<h3>송탄 숯불닭갈비 완벽 가이드</h3>
+<p>400도 화덕 초벌과 참숯 석쇠의 차이, 2인·3~4인·단체 추천 조합, 메뉴·가격, 콜키지, 송탄역 도보·주차·예약 방법.</p>
+<span class="go">가이드 읽기 →</span>
+</a>
+</div>
+</div>
 </section><section class="section" id="faq">
 <div class="wrap">
 <div class="section-head">
@@ -1635,6 +1674,8 @@ a.rc-link:hover{color:var(--acc)}
 <li><a href="#table">What comes with it</a></li>
 <li><a href="#visit">Getting here &amp; parking</a></li>
 <li><a href="#faq">FAQ</a></li>
+<li><a href="/en/osan-ab-guide/">Visitor guide: Osan AB &amp; SED</a></li>
+<li><a href="/en/charcoal-vs-pan/">Charcoal vs. pan-fried dakgalbi</a></li>
 </ul>
 </div>
 <div>
