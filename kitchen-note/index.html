@@ -680,6 +680,7 @@
       <button type="button" data-f="video" id="fVideo">영상·인스타 추출</button>
       <button type="button" data-f="dail" id="fDail">da.il_home</button>
       <button type="button" data-f="acoustic" id="fAcoustic">어쿠스틱 드링크</button>
+      <button type="button" data-f="butterpark" id="fButter">버터박</button>
     </div>
 
     <div class="filters cats" id="cats" role="group" aria-label="어쿠스틱 드링크 분류" hidden>
@@ -908,19 +909,21 @@
 
   function renderHome(){
     var q = ($("#q").value || "").trim().toLowerCase();
-    var nVideo = 0, nDail = 0, nAc = 0, i;
+    var nVideo = 0, nDail = 0, nAc = 0, nButter = 0, i;
     for (i = 0; i < RECIPES.length; i++) {
       if (RECIPES[i].origin === "acoustic") nAc++;
       else if (RECIPES[i].origin === "dail") nDail++;
+      else if (RECIPES[i].origin === "butterpark") nButter++;
       else nVideo++;
     }
     var catOn = (filterMode === "acoustic" || folderSel === "칵테일류") && catMode !== "all";
     var list = RECIPES.filter(function(r){
       var ok = !q || haystack(r).indexOf(q) !== -1;
       if (folderSel && folderSel !== "__all__") ok = ok && r.folder === folderSel;
-      if (filterMode === "video") ok = ok && isRich(r);
+      if (filterMode === "video") ok = ok && isRich(r) && r.origin !== "butterpark";
       if (filterMode === "dail") ok = ok && r.origin === "dail";
       if (filterMode === "acoustic") ok = ok && r.origin === "acoustic";
+      if (filterMode === "butterpark") ok = ok && r.origin === "butterpark";
       if (catOn) ok = ok && r.cat === catMode;
       return ok;
     });
@@ -941,6 +944,7 @@
       else if (filterMode === "video") { icon = "🎬"; name = "영상·인스타 추출"; }
       else if (filterMode === "dail") { icon = "🏠"; name = "da.il_home"; }
       else if (filterMode === "acoustic") { icon = "🍸"; name = "어쿠스틱 드링크"; }
+      else if (filterMode === "butterpark") { icon = "🧈"; name = "버터박"; }
       if (catOn) name += " · " + catMode;
       if ($("#folderIcon")) $("#folderIcon").textContent = icon;
       if ($("#folderName")) $("#folderName").textContent = name;
@@ -950,6 +954,7 @@
     if ($("#fVideo")) $("#fVideo").textContent = "영상·인스타 " + nVideo;
     if ($("#fDail")) $("#fDail").textContent = "da.il_home " + nDail;
     if ($("#fAcoustic")) $("#fAcoustic").textContent = "어쿠스틱 드링크 " + nAc;
+    if ($("#fButter")) $("#fButter").textContent = "버터박 " + nButter;
     if ($("#cats")) $("#cats").hidden = !(filterMode === "acoustic" || (folderSel === "칵테일류" && filterMode === "all"));
     $("#coverCount").textContent = String(RECIPES.length);
     $("#footCount").textContent = "레시피 " + RECIPES.length + "개";
