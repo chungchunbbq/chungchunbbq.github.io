@@ -489,6 +489,8 @@
   }
   .tips li .k{flex:none;color:var(--accent);font-weight:700;font-size:12px;margin-top:1px;font-variant-numeric:tabular-nums}
   .tips li b{font-weight:600}
+  .refs a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+  .refs small{display:block;color:var(--ink-3);font-size:12px;line-height:1.5;margin-top:3px}
 
   .ratio-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 2px 12px;font-size:11.5px;color:var(--ink-2)}
   .ratio-legend span{display:flex;align-items:center;gap:5px}
@@ -680,6 +682,7 @@
       <button type="button" data-f="video" id="fVideo">영상·인스타 추출</button>
       <button type="button" data-f="dail" id="fDail">da.il_home</button>
       <button type="button" data-f="acoustic" id="fAcoustic">어쿠스틱 드링크</button>
+      <button type="button" data-f="web" id="fWeb">웹·기사 참고</button>
     </div>
 
     <div class="filters cats" id="cats" role="group" aria-label="어쿠스틱 드링크 분류" hidden>
@@ -908,9 +911,10 @@
 
   function renderHome(){
     var q = ($("#q").value || "").trim().toLowerCase();
-    var nVideo = 0, nDail = 0, nAc = 0, i;
+    var nVideo = 0, nDail = 0, nAc = 0, nWeb = 0, i;
     for (i = 0; i < RECIPES.length; i++) {
       if (RECIPES[i].origin === "acoustic") nAc++;
+      else if (RECIPES[i].origin === "web") nWeb++;
       else if (RECIPES[i].origin === "dail") nDail++;
       else nVideo++;
     }
@@ -918,9 +922,10 @@
     var list = RECIPES.filter(function(r){
       var ok = !q || haystack(r).indexOf(q) !== -1;
       if (folderSel && folderSel !== "__all__") ok = ok && r.folder === folderSel;
-      if (filterMode === "video") ok = ok && isRich(r);
+      if (filterMode === "video") ok = ok && isRich(r) && r.origin !== "web";
       if (filterMode === "dail") ok = ok && r.origin === "dail";
       if (filterMode === "acoustic") ok = ok && r.origin === "acoustic";
+      if (filterMode === "web") ok = ok && r.origin === "web";
       if (catOn) ok = ok && r.cat === catMode;
       return ok;
     });
@@ -941,6 +946,7 @@
       else if (filterMode === "video") { icon = "🎬"; name = "영상·인스타 추출"; }
       else if (filterMode === "dail") { icon = "🏠"; name = "da.il_home"; }
       else if (filterMode === "acoustic") { icon = "🍸"; name = "어쿠스틱 드링크"; }
+      else if (filterMode === "web") { icon = "📰"; name = "웹·기사 참고 정리"; }
       if (catOn) name += " · " + catMode;
       if ($("#folderIcon")) $("#folderIcon").textContent = icon;
       if ($("#folderName")) $("#folderName").textContent = name;
@@ -950,6 +956,7 @@
     if ($("#fVideo")) $("#fVideo").textContent = "영상·인스타 " + nVideo;
     if ($("#fDail")) $("#fDail").textContent = "da.il_home " + nDail;
     if ($("#fAcoustic")) $("#fAcoustic").textContent = "어쿠스틱 드링크 " + nAc;
+    if ($("#fWeb")) $("#fWeb").textContent = "웹·기사 " + nWeb;
     if ($("#cats")) $("#cats").hidden = !(filterMode === "acoustic" || (folderSel === "칵테일류" && filterMode === "all"));
     $("#coverCount").textContent = String(RECIPES.length);
     $("#footCount").textContent = "레시피 " + RECIPES.length + "개";
@@ -1067,7 +1074,7 @@
     var extras = r.extras || [];
 
     return '' +
-    '<div class="hero' + (r.heroWide ? " wide" : "") + '"><img src="' + esc(r.cover) + '" alt="' + esc(r.title) + ' 완성 사진" loading="lazy" decoding="async"><span class="tape" aria-hidden="true"></span></div>' +
+    '<div class="hero' + (r.heroWide ? " wide" : "") + '"><img src="' + esc(r.cover) + '" alt="' + esc(r.title) + (r.origin === "web" ? ' 예시 이미지(참고용)' : ' 완성 사진') + '" loading="lazy" decoding="async"><span class="tape" aria-hidden="true"></span></div>' +
 
     '<div class="head">' +
       '<p class="kick">' + r.emoji + " " + esc(r.kicker) + "</p>" +
@@ -1128,11 +1135,16 @@
       '<div class="sec-head"><h2>출처</h2></div>' +
       '<div class="source">' +
         "<dl>" +
-          "<dt>계정</dt><dd>" + esc(r.source.handle) + " · " + esc(r.source.name) + "</dd>" +
-          "<dt>게시</dt><dd>" + esc(r.source.date) + (r.source.time ? " " + esc(r.source.time) : "") + "</dd>" +
-          "<dt>영상</dt><dd>" + esc(r.source.length) + "</dd>" +
+          (r.origin === "web"
+            ? "<dt>유형</dt><dd>" + esc(r.source.handle) + " · " + esc(r.source.name) + "</dd>" +
+              "<dt>정리</dt><dd>" + esc(r.source.date) + "</dd>" +
+              "<dt>참고</dt><dd>" + esc(r.source.length) + "</dd>"
+            : "<dt>계정</dt><dd>" + esc(r.source.handle) + " · " + esc(r.source.name) + "</dd>" +
+              "<dt>게시</dt><dd>" + esc(r.source.date) + (r.source.time ? " " + esc(r.source.time) : "") + "</dd>" +
+              "<dt>영상</dt><dd>" + esc(r.source.length) + "</dd>") +
         "</dl>" +
         '<a class="srclink" href="' + r.source.url + '" target="_blank" rel="noopener">' + esc(r.source.linkLabel || "원본 인스타 릴스 열기") + "</a>" +
+        (r.refs && r.refs.length ? '<h3 class="sub-h">참고한 사이트</h3><ul class="tips refs">' + r.refs.map(function(x){ return '<li><span class="k">' + esc(x.k) + '</span><span><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>' + (x.desc ? '<small>' + esc(x.desc) + '</small>' : '') + '</span></li>'; }).join("") + '</ul>' : "") +
         '<p class="warn">' + esc(r.missing) + "</p>" +
       "</div>" +
     "</section>";
