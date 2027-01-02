@@ -1,6 +1,8 @@
 name: Rename signage
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - update-signage
 permissions:
   contents: write
 jobs:
@@ -14,5 +16,6 @@ jobs:
           git config user.name "chungchunbbq"
           git config user.email "chungchunbbq@users.noreply.github.com"
           git mv cheongchun-signage-tv.html signage.html
+          git rm .github/workflows/rename-signage.yml
           git commit -m "Update signage.html"
           git push
